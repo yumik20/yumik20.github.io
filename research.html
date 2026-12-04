@@ -144,6 +144,36 @@
     .section-label[data-section="bring"]     { color: #0e7490; border-left-color: #0e7490; }
     .section-label[data-section="manuscripts"] { color: #334155; border-left-color: #334155; }
     .section-label[data-section="media"]     { color: #1d4ed8; border-left-color: #1d4ed8; }
+    .section-label[data-section="products"]  { color: #be185d; border-left-color: #be185d; }
+
+    /* ---- PRODUCTS ---- */
+    .products { display: grid; grid-template-columns: 1.15fr 1fr 1fr 1.1fr; }
+    .product { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; align-content: start; padding: 2px 18px 4px; border-left: 1px solid var(--border); color: inherit; text-decoration: none; min-width: 0; }
+    .product:first-child { border-left: none; padding-left: 0; }
+    .product:last-child { padding-right: 0; }
+    .product-logo { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+    .product-logo img { max-width: 100%; max-height: 100%; display: block; border-radius: 10px; }
+    .product-logo img.plain { border-radius: 0; }
+    .product-logo.pair { width: auto; justify-content: flex-start; gap: 8px; }
+    .product-logo.pair img { width: 44px; height: 44px; }
+    .product-name { font-family: 'EB Garamond', serif; font-size: 18px; font-weight: 500; line-height: 1.2; }
+    a.product:hover .product-name { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    .product-meta { font-size: 9.5px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.9px; color: var(--text-faint); margin-top: 4px; }
+    .product-desc { font-size: 12.5px; line-height: 1.55; color: var(--text-light); margin-top: 8px; }
+    .product-stats { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; align-self: start; padding-top: 12px; border-top: 1px solid var(--border); }
+    .pstat { display: flex; flex-direction: column; gap: 1px; }
+    .pnum { font-family: 'EB Garamond', serif; font-size: 24px; font-weight: 500; line-height: 1.1; letter-spacing: -0.3px; color: #be185d; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .pden { color: var(--text-faint); }
+    .plabel { font-size: 11px; line-height: 1.4; color: var(--text-faint); }
+    .reveal { opacity: 0; transform: translateY(10px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    .reveal:nth-child(2) { transition-delay: 0.08s; } .reveal:nth-child(3) { transition-delay: 0.16s; } .reveal:nth-child(4) { transition-delay: 0.24s; } .reveal:nth-child(5) { transition-delay: 0.32s; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+    @media (max-width: 760px) {
+      .products { grid-template-columns: 1fr 1fr; }
+      .product { margin-bottom: 26px; }
+      .product, .product:first-child, .product:last-child { border-left: none; padding: 0 10px 0 0; }
+    }
 
     /* ---- STATEMENT ---- */
     .statement p {
@@ -356,6 +386,60 @@
 
 <div class="divider"><hr></div>
 
+<!-- PRODUCTS -->
+<section class="section" id="products">
+  <div class="section-label" data-section="products">Products</div>
+  <p class="note" style="margin-bottom:26px;">Products I have built or taken to market, from consumer AI apps to enterprise software and research models.</p>
+  <div class="products">
+    <div class="product reveal">
+      <div class="product-logo pair"><img src="logo-beautyplus.jpg" alt="BeautyPlus logo"><img src="logo-makeupplus.jpg" alt="MakeupPlus logo"></div>
+      <div class="product-name">BeautyPlus and MakeupPlus</div>
+      <div class="product-meta">Meitu · Consumer AI</div>
+      <p class="product-desc">Meitu&rsquo;s AI camera and AR virtual makeup apps, run as one bundle in Japan. They detect faces, retouch photos and apply makeup on a live camera view. I led Japan localization (algorithms and filters), go-to-market and partnerships.</p>
+      <div class="product-stats">
+        <div class="pstat"><span class="pnum"><span data-count="20" data-prefix="" data-suffix="M" data-dec="0">20M</span><span class="pden"> / 60M</span></span><span class="plabel">users across Meitu&rsquo;s apps / female population of Japan</span></div>
+        <div class="pstat"><span class="pnum">No. 1</span><span class="plabel">BeautyPlus on Japan&rsquo;s App Store free overall chart, May 2017</span></div>
+        <div class="pstat"><span class="pnum" data-count="365" data-prefix="$" data-suffix="M" data-dec="0">$365M</span><span class="plabel">raised by Meitu through its Series C (2015), funding 20+ apps and a smartphone line</span></div>
+      </div>
+    </div>
+    <a class="product reveal" href="https://www.lead.app">
+      <div class="product-logo"><img class="plain" src="logo-lead.png" alt="LEAD logo"></div>
+      <div class="product-name">LEAD.bot</div>
+      <div class="product-meta">LEAD · Launched 2020</div>
+      <p class="product-desc">Coffee chats and onboarding in Slack and Microsoft Teams, with organizational network analysis (ONA). I co-founded LEAD.</p>
+      <div class="product-stats">
+        <div class="pstat"><span class="pnum" data-count="2000" data-prefix="" data-suffix="+" data-dec="0">2,000+</span><span class="plabel">organizations have onboarded LEAD software</span></div>
+        <div class="pstat"><span class="pnum" data-count="300" data-prefix="~" data-suffix="" data-dec="0">~300</span><span class="plabel">of them have more than 1,000 employees</span></div>
+        <div class="pstat"><span class="pnum" data-count="100" data-prefix="" data-suffix="+" data-dec="0">100+</span><span class="plabel">have more than 10,000, some of them Fortune 500 companies</span></div>
+        <div class="pstat"><span class="pnum" data-count="2" data-prefix="$" data-suffix="M" data-dec="0">$2M</span><span class="plabel">pre-seed, the only outside funding LEAD has raised</span></div>
+      </div>
+    </a>
+    <div class="product reveal">
+      <div class="product-logo"><img class="plain" src="logo-sunrize.png" alt="Sunrize logo"></div>
+      <div class="product-name">Sunrize</div>
+      <div class="product-meta">LEAD · Launched 2023</div>
+      <p class="product-desc">Workplace analytics for Slack. It records team presence automatically and analyzes Outlook calendars for meeting patterns and focus time.</p>
+      <div class="product-stats">
+        <div class="pstat"><span class="pnum" data-count="1000" data-prefix="" data-suffix="+" data-dec="0">1,000+</span><span class="plabel">organizations in three years, mostly small and mid-sized businesses</span></div>
+        <div class="pstat"><span class="pnum">Bootstrapped</span><span class="plabel">built and grown without outside funding since its 2023 launch</span></div>
+      </div>
+    </div>
+    <a class="product reveal" href="https://doi.org/10.2139/ssrn.7590758">
+      <div class="product-logo"><img class="plain" src="logo-behaviorgraph.svg" alt="BehaviorGraph logo"></div>
+      <div class="product-name">Organizational World Models</div>
+      <div class="product-meta">BehaviorGraph · Research</div>
+      <p class="product-desc">Answers how an organization works without reading workplace content. Tested on nine tasks against agents built on Claude Fable 5.1 and GPT-6 Astra.</p>
+      <div class="product-stats">
+        <div class="pstat"><span class="pnum">5 of 9</span><span class="plabel">tasks where it scored better than both Claude Fable 5.1 and GPT-6 Astra</span></div>
+        <div class="pstat"><span class="pnum">3 of 9</span><span class="plabel">tasks where its error was lower than every agent run</span></div>
+        <div class="pstat"><span class="pnum" data-count="0.809" data-prefix="" data-suffix="" data-dec="3">0.809</span><span class="plabel">AUC on 17 held-out companies</span></div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<div class="divider"><hr></div>
+
 <!-- RESEARCH PROJECTS -->
 <section class="section" id="projects">
   <div class="section-label" data-section="projects">Research Projects</div>
@@ -507,6 +591,34 @@
   window.addEventListener('scroll', () => {
     document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 10);
   });
+</script>
+
+<script>
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var cards = document.querySelectorAll('.reveal');
+    function fmt(v, dec) { return dec > 0 ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US'); }
+    function count(el) {
+      var end = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || '0', 10);
+      var pre = el.dataset.prefix || '', suf = el.dataset.suffix || '', t0 = null, dur = 1100;
+      function step(t) {
+        if (!t0) t0 = t;
+        var k = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = pre + fmt(end * e, dec) + suf;
+        if (k < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    function show(card) {
+      card.classList.add('in');
+      if (!reduce) card.querySelectorAll('[data-count]').forEach(count);
+    }
+    if (!('IntersectionObserver' in window) || reduce) { cards.forEach(function (c) { c.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { show(en.target); io.unobserve(en.target); } });
+    }, { threshold: 0.25 });
+    cards.forEach(function (c) { io.observe(c); });
+  })();
 </script>
 
 </body>
