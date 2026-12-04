@@ -303,6 +303,72 @@
       .featured-research { flex-direction: column; gap: 18px; padding: 18px; }
       .featured-research img { width: 100%; min-height: 0; height: 180px; }
     }
+
+    /* ---- REDESIGN (matches home page) ---- */
+    .hero { display: grid; grid-template-columns: 1fr 300px; gap: 44px; align-items: center; padding-bottom: 24px; }
+    .hero-content { text-align: left; }
+    .hero-content h1 { margin-left: 0; margin-right: 0; max-width: none; font-size: 36px; line-height: 1.2; }
+    .hero .bio { margin-left: 0; margin-right: 0; max-width: none; text-wrap: auto; }
+    .hero-links { justify-content: flex-start; gap: 14px 18px; }
+    .toc { border: 1px solid var(--border); border-radius: 10px; background: #fff; padding: 16px 18px 8px; }
+    .toc-h { font-size: 10.5px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--text-faint); margin-bottom: 6px; }
+    .toc a { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--border); text-decoration: none; color: var(--text); }
+    .toc .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); margin-top: 6px; flex: none; }
+    .toc b { display: block; font-size: 13.5px; font-weight: 600; } .toc i { display: block; font-style: normal; font-size: 11.5px; color: var(--text-light); }
+    .toc a:hover b { color: var(--c); }
+    .kick { font-size: 11px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: var(--c); margin-bottom: 12px; }
+    /* products as cards */
+    .products { gap: 0 12px; grid-template-columns: repeat(4, 1fr); }
+    .product, .product:first-child, .product:last-child { border: 1px solid var(--border); border-top: 3px solid #be185d; border-radius: 10px; background: #fff; padding: 18px 16px 16px; }
+    /* project cards */
+    .project { border: 1px solid var(--border) !important; border-top: 3px solid #6d28d9 !important; border-radius: 10px; background: #fff; padding: 24px 24px 22px !important; margin: 0 0 16px !important; }
+    .project-cat { color: #6d28d9; }
+    .qmen.more { border-top: 1px solid var(--border); animation: xin .4s ease; }
+    @keyframes xin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .x-btn { font: inherit; font-size: 12.5px; font-weight: 500; margin-top: 14px; padding: 8px 15px; border: 1px solid var(--text); border-radius: 999px; background: var(--text); color: #fff; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: opacity .2s; }
+    .x-btn:hover { opacity: .82; } .x-ic { font-size: 15px; line-height: 1; }
+    .featured-research { background: #fff; border-top: 3px solid #6d28d9; margin-bottom: 16px; }
+    /* statement + operator */
+    .duo { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; }
+    .duo p { font-size: 14px; line-height: 1.8; color: var(--text-light); margin-bottom: 14px; }
+    .duo .duo-lead { font-family: 'EB Garamond', serif; font-size: 21px; line-height: 1.45; color: var(--text); letter-spacing: -0.1px; }
+    .duo-item { padding: 14px 0 2px; border-top: 1px solid var(--border); } .kick + .duo-item { border-top: none; padding-top: 0; }
+    .duo-lab { font-size: 10.5px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-faint); margin-bottom: 6px; }
+    /* manuscripts */
+    .m-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .m-card { display: flex; flex-direction: column; border: 1px solid var(--border); border-top: 3px solid #334155; border-radius: 10px; background: #fff; padding: 18px 20px 16px; text-decoration: none; color: var(--text); transition: transform .2s, box-shadow .2s; }
+    .m-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.06); }
+    .m-title { font-family: 'EB Garamond', serif; font-size: 19px; line-height: 1.3; font-weight: 500; margin-bottom: 8px; }
+    .m-meta { font-size: 12.5px; color: var(--text-light); margin-bottom: 14px; } .m-more { margin-top: auto; font-size: 12.5px; font-weight: 500; color: #334155; }
+    @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .duo { grid-template-columns: 1fr; gap: 32px; } .m-grid { grid-template-columns: 1fr; } .products { grid-template-columns: 1fr 1fr; gap: 12px; } }
+
+    /* ---- two views: research / products ---- */
+    .toc { padding: 14px 18px 6px; } .toc a { padding: 7px 0; border-top: none; } .toc i { display: none; }
+    .toc-g ~ .toc-g { } .toc-g { font-size: 10.5px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--c); margin: 10px 0 2px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .vswitch { scroll-margin-top: 84px; max-width: 860px; margin: 28px auto 0; padding: 0 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .vbtn { font: inherit; text-align: left; cursor: pointer; padding: 14px 18px 13px; border: 1px solid var(--border); border-top: 3px solid var(--border); border-radius: 10px; background: transparent; color: var(--text-light); transition: all .2s; }
+    .vbtn b { display: block; font-family: 'EB Garamond', serif; font-size: 22px; font-weight: 500; color: inherit; line-height: 1.2; }
+    .vbtn span { font-size: 12px; }
+    .vbtn:hover { border-top-color: var(--c); color: var(--text); }
+    .vbtn.on { background: #fff; border-top-color: var(--c); color: var(--text); box-shadow: 0 6px 18px rgba(0,0,0,.05); }
+    .vbtn.on b { color: var(--c); }
+    .js .view { display: none; } .js .view.on { display: block; animation: xin .35s ease; }
+    .stmt p { font-size: 15px; line-height: 1.8; color: var(--text-light); margin-bottom: 14px; max-width: 700px; }
+    .stmt .duo-lead { font-family: 'EB Garamond', serif; font-size: 24px; line-height: 1.4; color: var(--text); max-width: 760px; }
+    .bring3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+    .bring3 .duo-item { border-top: none; border-left: 1px solid var(--border); padding: 2px 18px; }
+    .bring3 .duo-item:first-child { border-left: none; padding-left: 0; } .bring3 .duo-item:last-child { padding-right: 0; }
+    .bring3 p { font-size: 13.5px; line-height: 1.75; color: var(--text-light); }
+    @media (max-width: 760px) { .bring3 { grid-template-columns: 1fr; } .bring3 .duo-item { border-left: none; padding: 12px 0; border-top: 1px solid var(--border); } }
+
+    .vbtn { position: relative; }
+    .nudge { position: absolute; right: 16px; top: 50%; margin-top: -14px; font-style: normal; font-size: 12px; font-weight: 600; letter-spacing: .3px; color: #6d28d9; background: #efe7fd; padding: 5px 11px; border-radius: 999px; animation: nblink 1.3s ease-in-out infinite; pointer-events: none; }
+    .nudge i { display: inline-block; font-style: normal; animation: nhop .65s ease-in-out infinite alternate; }
+    @keyframes nblink { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.94); } }
+    @keyframes nhop { from { transform: translateX(0); } to { transform: translateX(5px); } }
+    .vbtn.on .nudge, .vswitch.seen .nudge { display: none; }
+    @media (prefers-reduced-motion: reduce) { .nudge, .nudge i { animation: none; } }
+    @media (max-width: 760px) { .nudge { position: static; display: inline-block; margin-top: 8px; } .vbtn span { display: block; } }
   </style>
 </head>
 <body>
@@ -322,7 +388,7 @@
 <!-- HERO -->
 <section class="hero">
   <div class="hero-content">
-    <h1>Researcher and builder in human-centered AI.</h1>
+    <h1><span style="color:#6d28d9">Researcher</span> and <span style="color:#be185d">builder</span><br>in human-centered AI.</h1>
     <p class="bio">
       I work where AI systems meet real organizations: multi-agent systems, AI governance and evaluation, the behavioral context of how work actually happens, and the human oversight that keeps it accountable. I build these as a founder and study them as a researcher. The model is not the blocker. The organization around it is.
     </p>
@@ -347,47 +413,25 @@
       <a href="organizational-intelligence-oil-lbm.html">Latest Research Note</a>
     </div>
   </div>
+  <div class="toc">
+    <div class="toc-h">On this page</div>
+    <div class="toc-g" style="--c:#be185d">Products</div>
+    <a href="#products" data-v="products" style="--c:#be185d"><span class="dot"></span><span><b>Products</b><i>Four products with their numbers</i></span></a>
+    <a href="#bring" data-v="products" style="--c:#be185d"><span class="dot"></span><span><b>Operator &amp; Researcher</b><i>What I bring from building companies</i></span></a>
+    <div class="toc-g" style="--c:#6d28d9">Research</div>
+    <a href="#statement" data-v="research" style="--c:#6d28d9"><span class="dot"></span><span><b>Research Statement</b><i>What I study and why</i></span></a>
+    <a href="#projects" data-v="research" style="--c:#6d28d9"><span class="dot"></span><span><b>Research Projects</b><i>OIL, OWM and the multi-agent testbed</i></span></a>
+    <a href="#manuscripts" data-v="research" style="--c:#6d28d9"><span class="dot"></span><span><b>Manuscripts</b><i>SSRN preprint and the OIL manuscript</i></span></a>
+  </div>
 </section>
 
-<div class="divider"><hr></div>
+<!-- VIEW SWITCH -->
+<div class="vswitch" role="tablist" aria-label="Choose what to read">
+  <button class="vbtn" data-v="products" role="tab" style="--c:#be185d"><b>Products</b><span>Four products and how I operate</span></button>
+  <button class="vbtn" data-v="research" role="tab" style="--c:#6d28d9"><b>Research</b><span>Statement, three projects, manuscripts</span><em class="nudge" aria-hidden="true">click me <i>&rarr;</i></em></button>
+</div>
 
-<!-- RESEARCH STATEMENT -->
-<section class="section statement">
-  <div class="section-label" data-section="statement">Research Statement</div>
-  <p>
-    My work starts from one conviction: in enterprise AI, the model is not the hardest deployment problem. The harder problem is the organization around it: trust, reliance, knowledge flow, accountability, and human oversight.
-  </p>
-  <p>
-    I build and study AI systems where they meet real organizations, and I keep seeing the same gap between formal records and operating reality. Org charts show structure, but not how decisions actually move. Documents record outcomes, but not whose judgment mattered.
-  </p>
-  <p>
-    My research makes that invisible structure measurable enough for AI systems to act on, and governable enough for humans to remain accountable. It sits at the intersection of multi-agent systems, AI governance and evaluation, organizational behavior, and human oversight. I came to this work from building systems inside real organizations since 2019, which taught me to treat organizations as living systems, not just datasets.
-  </p>
-</section>
-
-<div class="divider"><hr></div>
-
-<!-- WHAT I BRING -->
-<section class="section" id="bring">
-  <div class="section-label" data-section="bring">Operator &amp; Researcher</div>
-  <ul class="qmen">
-    <li>
-      <span class="label">Deployed</span>
-      <span class="val">Since 2019 I have built LEAD and BehaviorGraph, organizational-intelligence tooling that more than 2,000 organizations have onboarded. This gives me research questions that come from live systems, not only prepared datasets.</span>
-    </li>
-    <li>
-      <span class="label">Operating experience</span>
-      <span class="val">At Meitu (美图) Japan I was the founding country manager and helped build the local operation: incorporation, hiring, and operations, along with adding a B2B line to the B2C product, shipping new product features, product algorithm work, and building the local brand. Meitu itself ranked #22 on a16z's Top 50 Gen AI Mobile Apps by monthly active users in 2026. Working across Japan, China, and the United States taught me to build AI that respects language, culture, and organizational context.</span>
-    </li>
-    <li>
-      <span class="label">Builder + researcher</span>
-      <span class="val">I know how to turn an idea into a working system, and how to test it with held-out, leakage-controlled evaluation. My work connects product reality with research rigor.</span>
-    </li>
-  </ul>
-</section>
-
-<div class="divider"><hr></div>
-
+<div class="view" data-view="products">
 <!-- PRODUCTS -->
 <section class="section" id="products">
   <div class="section-label" data-section="products">Products</div>
@@ -441,7 +485,26 @@
   </div>
 </section>
 
-<div class="divider"><hr></div>
+<!-- OPERATOR & RESEARCHER -->
+<section class="section" id="bring" style="padding-top: 8px;">
+  <div class="kick" style="--c:#0e7490">Operator &amp; Researcher</div>
+  <div class="bring3">
+    <div class="duo-item"><div class="duo-lab">Deployed</div><p>Since 2019 I have built LEAD and BehaviorGraph, organizational-intelligence tooling that more than 2,000 organizations have onboarded. This gives me research questions that come from live systems, not only prepared datasets.</p></div>
+    <div class="duo-item"><div class="duo-lab">Operating experience</div><p>At Meitu (美图) Japan I was the founding country manager and helped build the local operation: incorporation, hiring, and operations, along with adding a B2B line to the B2C product, shipping new product features, product algorithm work, and building the local brand. Meitu itself ranked #22 on a16z's Top 50 Gen AI Mobile Apps by monthly active users in 2026. Working across Japan, China, and the United States taught me to build AI that respects language, culture, and organizational context.</p></div>
+    <div class="duo-item"><div class="duo-lab">Builder + researcher</div><p>I know how to turn an idea into a working system, and how to test it with held-out, leakage-controlled evaluation. My work connects product reality with research rigor.</p></div>
+  </div>
+</section>
+
+</div>
+
+<div class="view" data-view="research">
+<!-- RESEARCH STATEMENT -->
+<section class="section stmt" id="statement" style="padding-bottom: 8px;">
+    <div class="kick" style="--c:#334155">Research Statement</div>
+    <p class="duo-lead">My work starts from one conviction: in enterprise AI, the model is not the hardest deployment problem. The harder problem is the organization around it: trust, reliance, knowledge flow, accountability, and human oversight.</p>
+    <p>I build and study AI systems where they meet real organizations, and I keep seeing the same gap between formal records and operating reality. Org charts show structure, but not how decisions actually move. Documents record outcomes, but not whose judgment mattered.</p>
+    <p>My research makes that invisible structure measurable enough for AI systems to act on, and governable enough for humans to remain accountable. It sits at the intersection of multi-agent systems, AI governance and evaluation, organizational behavior, and human oversight. I came to this work from building systems inside real organizations since 2019, which taught me to treat organizations as living systems, not just datasets.</p>
+</section>
 
 <!-- RESEARCH PROJECTS -->
 <section class="section" id="projects">
@@ -467,6 +530,8 @@
         <span class="label">Question</span>
         <span class="val">Enterprise AI plateaus because it lacks a grounded representation of the organization it operates in. What socio-technical layer is needed for an AI system to use organizational context responsibly?</span>
       </li>
+    </ul>
+    <ul class="qmen more" id="pm1" hidden>
       <li>
         <span class="label">Method</span>
         <span class="val">An 86-page Columbia IKNS manuscript that converts research in organizational networks, knowledge management, and AI adoption into an implementation-ready framework for enterprise AI. It treats nonresponse and behavioral silence as meaningful context about work patterns, decision flow, and trust.</span>
@@ -480,6 +545,7 @@
         <span class="val">OIL provides a practical, fairness-centered language for organizational context. It became the foundation for <span class="upd">the Organizational World Model below, first called the Large Behavior Model.</span></span>
       </li>
     </ul>
+    <button class="x-btn" data-t="pm1" data-open="Expand to read the method, evidence and next step" aria-expanded="false"><span class="x-txt">Expand to read the method, evidence and next step</span><span class="x-ic">+</span></button>
     <figure class="oilloop">
       <svg viewBox="0 0 430 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Organizational Intelligence Loop: an agentic AI layer at the center reads from and acts on the information, process, and people layers, continuously. The people layer is the one most AI skips.">
         <defs>
@@ -519,6 +585,8 @@
         <span class="label">Question</span>
         <span class="val">The org chart explains authority. It does not explain how work actually moves. As companies make operations queryable by AI, dumping meetings, documents, and email into retrieval misses the behavioral facts agents need: which document is treated as true, who teams actually rely on, who owns the latest answer, and where key-person risk sits. <span class="upd">OWM asks how to model that operating layer without reading workplace content.</span></span>
       </li>
+    </ul>
+    <ul class="qmen more" id="pm2" hidden>
       <li>
         <span class="label">Method</span>
         <span class="val"><span class="upd">OWFM uses structured work records, organizational network information and formal context. It does not read message bodies, meeting transcripts or document text. It combines three separately evaluated paths: task-specific estimators, a shared personnel state, and a fixed-parameter Transformer that handles related tasks from labeled reference examples.</span></span>
@@ -536,6 +604,7 @@
         <span class="val"><span class="upd">The preprint is under revision. Next, we will test OWM with design partners on real organizations and train across more companies.</span></span>
       </li>
     </ul>
+    <button class="x-btn" data-t="pm2" data-open="Expand to read the method, data, evidence and next step" aria-expanded="false"><span class="x-txt">Expand to read the method, data, evidence and next step</span><span class="x-ic">+</span></button>
     <div class="fig-row">
       <figure>
         <img src="owfm-agent-comparison-personnel.svg" alt="Line chart comparing OWFM with agents built on GPT-6 Sol, Claude Opus 5.5, Claude Fable 5.1 and GPT-6 Astra on four personnel-ranking tasks">
@@ -560,23 +629,17 @@
 
 </section>
 
-<div class="divider"><hr></div>
-
 <!-- WRITING -->
 <section class="section" id="manuscripts">
   <div class="section-label" data-section="manuscripts">Manuscripts</div>
   <p class="note" style="margin-bottom:24px;">Research write-ups and work in progress. Essays and articles live on the <a href="writing.html" style="color:var(--text); text-decoration:underline; text-underline-offset:2px;">Writing</a> page.</p>
-  <ul class="qmen">
-    <li>
-      <span class="label"><span class="upd">Preprint</span></span>
-      <span class="val"><span class="upd"><strong>Organizational World Models: Querying How Organizations Work Without Reading Workplace Content.</strong> SSRN preprint, 2026, under revision. <a href="https://doi.org/10.2139/ssrn.7590758" style="text-decoration:underline; text-underline-offset:2px;">Read it</a>.</span></span>
-    </li>
-    <li>
-      <span class="label">Manuscript</span>
-      <span class="val"><strong>The Organizational Intelligence Loop (OIL): A Socio-Technical Framework for Adaptive Enterprise AI Adoption.</strong> Independent study, Columbia IKNS, 86 pages. <a href="https://academiccommons.columbia.edu/doi/10.7916/9da8-c532" style="color:var(--text); text-decoration:underline; text-underline-offset:2px;">Read it</a>.</span>
-    </li>
-  </ul>
+  <div class="m-grid">
+    <a class="m-card" href="https://doi.org/10.2139/ssrn.7590758"><div class="kick" style="--c:#334155">Preprint</div><div class="m-title">Organizational World Models: Querying How Organizations Work Without Reading Workplace Content</div><div class="m-meta">SSRN preprint, 2026, under revision.</div><span class="m-more">Read it &rarr;</span></a>
+    <a class="m-card" href="https://academiccommons.columbia.edu/doi/10.7916/9da8-c532"><div class="kick" style="--c:#334155">Manuscript</div><div class="m-title">The Organizational Intelligence Loop (OIL): A Socio-Technical Framework for Adaptive Enterprise AI Adoption</div><div class="m-meta">Independent study, Columbia IKNS, 86 pages.</div><span class="m-more">Read it &rarr;</span></a>
+  </div>
 </section>
+
+</div>
 
 <div class="divider"><hr></div>
 
@@ -624,5 +687,23 @@
   })();
 </script>
 
+<script>
+document.querySelectorAll('.x-btn').forEach(function(b){b.addEventListener('click',function(){var m=document.getElementById(b.dataset.t),o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',o);b.querySelector('.x-txt').textContent=o?'Show less':b.dataset.open;b.querySelector('.x-ic').textContent=o?'\u2212':'+';});});
+</script>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var map={projects:'research',statement:'research',manuscripts:'research'};
+  var btns=document.querySelectorAll('.vbtn'),views=document.querySelectorAll('.view');
+  function show(v){btns.forEach(function(b){b.classList.toggle('on',b.dataset.v===v);b.setAttribute('aria-selected',b.dataset.v===v);});
+    views.forEach(function(x){x.classList.toggle('on',x.dataset.view===v);});
+    document.querySelectorAll('.view.on .reveal').forEach(function(r){r.classList.add('in');});}
+  function fromHash(scroll){var h=location.hash.replace('#','');show(map[h]||'products');
+    if(h&&scroll){var el=(h==='products'||h==='statement')?document.querySelector('.vswitch'):document.getElementById(h);if(el)setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'});},60);}}
+  btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.v);if(b.dataset.v==='research')document.querySelector('.vswitch').classList.add('seen');history.replaceState(null,'',b.dataset.v==='products'?'#products':'#statement');});});
+  window.addEventListener('hashchange',function(){fromHash(true);});
+  fromHash(true);
+})();
+</script>
 </body>
 </html>
