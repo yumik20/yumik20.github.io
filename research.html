@@ -369,6 +369,13 @@
     .vbtn.on .nudge, .vswitch.seen .nudge { display: none; }
     @media (prefers-reduced-motion: reduce) { .nudge, .nudge i { animation: none; } }
     @media (max-width: 760px) { .nudge { position: static; display: inline-block; margin-top: 8px; } .vbtn span { display: block; } }
+
+    .bring-row { display: grid; grid-template-columns: 150px 1fr; gap: 24px; padding: 20px 0; border-top: 1px solid var(--border); }
+    .bring-row:first-child { border-top: none; padding-top: 4px; }
+    .bring-row .duo-lab { margin-top: 4px; }
+    .bring-row p { font-size: 14.5px; line-height: 1.8; color: var(--text-light); margin-bottom: 12px; max-width: 640px; }
+    .bring-row p:last-child { margin-bottom: 0; }
+    @media (max-width: 760px) { .bring-row { grid-template-columns: 1fr; gap: 6px; } }
   </style>
 </head>
 <body>
@@ -488,10 +495,21 @@
 <!-- OPERATOR & RESEARCHER -->
 <section class="section" id="bring" style="padding-top: 8px;">
   <div class="kick" style="--c:#0e7490">Operator &amp; Researcher</div>
-  <div class="bring3">
-    <div class="duo-item"><div class="duo-lab">Deployed</div><p>Since 2019 I have built LEAD, organizational-intelligence tooling that more than 2,000 organizations have onboarded, and in 2026 I started BehaviorGraph. This gives me research questions that come from live systems, not only prepared datasets.</p></div>
-    <div class="duo-item"><div class="duo-lab">Operating experience</div><p>At Meitu (美图) Japan I was the founding country manager and helped build the local operation: incorporation, hiring, and operations, along with adding a B2B line to the B2C product, shipping new product features, product algorithm work, and building the local brand. Meitu itself ranked #22 on a16z's Top 50 Gen AI Mobile Apps by monthly active users in 2026. Working across Japan, China, and the United States taught me to build AI that respects language, culture, and organizational context.</p></div>
-    <div class="duo-item"><div class="duo-lab">Builder + researcher</div><p>I know how to turn an idea into a working system, and how to test it with held-out, leakage-controlled evaluation. My work connects product reality with research rigor.</p></div>
+  <div class="bring-rows">
+    <div class="bring-row"><div class="duo-lab">Deployed</div><div>
+      <p>Since 2019 I have built LEAD, organizational-intelligence software that more than 2,000 organizations have onboarded. In 2026 I co-founded BehaviorGraph. While building LEAD I interviewed more than 3,000 people, spoke with investors, operators and HR professionals, and kept refining the product from user feedback and observed workplace behavior.</p>
+      <p>The questions I met along the way led me to study human resource management, organizational science, data science and knowledge management. Those fields, combined with my work as a founder and product builder, set my research direction.</p>
+      <p>My research questions come from live organizational systems, real human behavior and problems I have met firsthand, not from theory alone.</p>
+    </div></div>
+    <div class="bring-row"><div class="duo-lab">Operating experience</div><div>
+      <p>At Meitu (美图) Japan I was the founding country manager and helped build the local operation: incorporation, hiring, and operations, along with adding a B2B line to the B2C product, shipping new product features, product algorithm work, and building the local brand. Meitu itself ranked #22 on a16z's Top 50 Gen AI Mobile Apps by monthly active users in 2026. Working across Japan, China, and the United States taught me to build AI that respects language, culture, and organizational context.</p>
+    </div></div>
+    <div class="bring-row"><div class="duo-lab">Builder + researcher</div><div>
+      <p>When I first arrived in Silicon Valley, YC told me my approach to product was too shaped by Asian markets. I audited MBA classes at Stanford and studied product management at Berkeley. Later, when investors pressed me on in-depth data questions during pitches, I spent six months studying data science at Berkeley, 35 hours a week.</p>
+      <p>If I have the resources, I can hire excellent engineers. If I don't, I need to build the technical skills myself.</p>
+      <p>Today I know how to turn an idea into a working system and test it with held-out, leakage-controlled evaluation. When I evaluate agentic workflows, I look past token use and model scores. I also ask what level of human professional the system's work can match.</p>
+      <p>My work connects product reality, engineering execution and research rigor, with a focus on what technology can actually do in the workplace.</p>
+    </div></div>
   </div>
 </section>
 
