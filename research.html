@@ -345,6 +345,7 @@
     /* ---- two views: research / products ---- */
     .toc { padding: 14px 18px 6px; } .toc a { padding: 7px 0; border-top: none; } .toc i { display: none; }
     .toc-g ~ .toc-g { } .toc-g { font-size: 10.5px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--c); margin: 10px 0 2px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .product, .project { scroll-margin-top: 90px; }
     .vswitch { scroll-margin-top: 84px; max-width: 860px; margin: 28px auto 0; padding: 0 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .vbtn { font: inherit; text-align: left; cursor: pointer; padding: 14px 18px 13px; border: 1px solid var(--border); border-top: 3px solid var(--border); border-radius: 10px; background: transparent; color: var(--text-light); transition: all .2s; }
     .vbtn b { display: block; font-family: 'EB Garamond', serif; font-size: 22px; font-weight: 500; color: inherit; line-height: 1.2; }
@@ -448,7 +449,7 @@
   <div class="section-label" data-section="products">Products</div>
   <p class="note" style="margin-bottom:26px;">Products I have built or taken to market, from consumer AI apps to enterprise software and research models.</p>
   <div class="products">
-    <div class="product reveal">
+    <div class="product reveal" id="beautyplus">
       <div class="product-logo pair"><img src="logo-beautyplus.jpg" alt="BeautyPlus logo"><img src="logo-makeupplus.jpg" alt="MakeupPlus logo"></div>
       <div class="product-name">BeautyPlus and MakeupPlus</div>
       <div class="product-meta">Meitu · Consumer AI</div>
@@ -460,7 +461,7 @@
         <div class="pstat"><span class="pnum" data-count="4.5" data-prefix="~$" data-suffix="B" data-dec="1">~$4.5B</span><span class="plabel">Meitu&rsquo;s valuation at its Hong Kong IPO, December 2016</span></div>
       </div>
     </div>
-    <a class="product reveal" href="https://www.lead.app">
+    <a class="product reveal" id="leadbot" href="https://www.lead.app">
       <div class="product-logo"><img class="plain" src="logo-lead.png" alt="LEAD logo"></div>
       <div class="product-name">LEAD.bot</div>
       <div class="product-meta">LEAD · Launched 2020</div>
@@ -472,7 +473,7 @@
         <div class="pstat"><span class="pnum" data-count="2" data-prefix="~$" data-suffix="M" data-dec="0">~$2M</span><span class="plabel">about $2M in pre-seed funding</span></div>
       </div>
     </a>
-    <a class="product reveal" href="https://slack.com/marketplace/A042ZLZ7UTG-sunrize">
+    <a class="product reveal" id="sunrize" href="https://slack.com/marketplace/A042ZLZ7UTG-sunrize">
       <div class="product-logo"><img class="plain" src="logo-sunrize.png" alt="Sunrize logo"></div>
       <div class="product-name">Sunrize</div>
       <div class="product-meta">LEAD · Launched 2023</div>
@@ -482,7 +483,7 @@
         <div class="pstat"><span class="pnum">Bootstrapped</span><span class="plabel">built and grown without outside funding since its 2023 launch</span></div>
       </div>
     </a>
-    <a class="product reveal" href="https://doi.org/10.2139/ssrn.7590758">
+    <a class="product reveal" id="owm-product" href="https://doi.org/10.2139/ssrn.7590758">
       <div class="product-logo"><img class="plain" src="logo-behaviorgraph.svg" alt="BehaviorGraph logo"></div>
       <div class="product-name">Organizational World Models</div>
       <div class="product-meta">BehaviorGraph · Research</div>
@@ -546,7 +547,7 @@
   </a>
 
   <!-- OIL -->
-  <div class="project">
+  <div class="project" id="oil">
     <div class="project-cat">Framework · Behavioral Context</div>
     <h3>Organizational Intelligence Loop (OIL)</h3>
     <ul class="qmen">
@@ -600,7 +601,7 @@
   </div>
 
   <!-- OWM (formerly LBM) -->
-  <div class="project">
+  <div class="project" id="owm">
     <div class="project-cat">Behavioral Context · Evaluation</div>
     <h3><span class="upd">Organizational World Model</span><span class="h3-sub"><span class="upd">formerly Large Behavior Model</span></span></h3>
     <p class="project-lede"><span class="upd">We first called this model the Large Behavior Model, after the behavior it learned from. As the research progressed, we asked how an organization works today and what is likely to happen next. We also asked how work would shift if a key person were absent or a process changed. Those are questions about the whole organization, so we renamed it. Its research prototype is the Organizational World Foundation Model (OWFM), described in our <a href="https://doi.org/10.2139/ssrn.7590758">SSRN preprint</a>.</span></p>
@@ -642,7 +643,7 @@
   </div>
 
   <!-- Multi-agent -->
-  <div class="project">
+  <div class="project" id="testbed">
     <div class="project-cat">Multi-Agent Systems · Human Oversight</div>
     <h3>Multi-Agent Orchestration Testbed</h3>
     <p class="note" style="margin-bottom:16px;">A multi-agent system I designed, built, and run, used as a testbed for agent coordination, failure modes, and human oversight: where agents drift over long horizons, what monitoring catches it before it fails silently, and what belongs in deterministic code versus model reasoning.</p>
@@ -717,7 +718,7 @@ document.querySelectorAll('.x-btn').forEach(function(b){b.addEventListener('clic
 <script>
 (function(){
   document.documentElement.classList.add('js');
-  var map={projects:'research',statement:'research',manuscripts:'research'};
+  var map={projects:'research',statement:'research',manuscripts:'research',oil:'research',owm:'research',testbed:'research'};
   var btns=document.querySelectorAll('.vbtn'),views=document.querySelectorAll('.view');
   function show(v){btns.forEach(function(b){b.classList.toggle('on',b.dataset.v===v);b.setAttribute('aria-selected',b.dataset.v===v);});
     views.forEach(function(x){x.classList.toggle('on',x.dataset.view===v);});
