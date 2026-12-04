@@ -65,6 +65,7 @@
       color: var(--text); text-decoration: none;
     }
     .nav-links { display: flex; gap: 28px; }
+    @media (max-width: 560px) { .nav-inner { flex-wrap: wrap; row-gap: 6px; } .nav-links { gap: 18px; } .nav-links a { white-space: nowrap; } }
     .nav-links a {
       text-decoration: none; color: var(--text-light);
       font-size: 13px; font-weight: 400;
@@ -330,7 +331,7 @@
   <div class="nav-inner">
     <a href="index.html" class="nav-name">Yumi A.W. Kimura</a>
     <div class="nav-links">
-      <a href="research.html">Research</a>
+      <a href="research.html">Products &amp; Research</a>
       <a href="writing.html">Writing</a>
       <a href="#" class="active">Public Work</a>
     </div>
