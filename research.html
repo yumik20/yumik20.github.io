@@ -600,7 +600,7 @@
     function fmt(v, dec) { return dec > 0 ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US'); }
     function count(el) {
       var end = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || '0', 10);
-      var pre = el.dataset.prefix || '', suf = el.dataset.suffix || '', t0 = null, dur = 1100;
+      var pre = el.dataset.prefix || '', suf = el.dataset.suffix || '', t0 = null, dur = 2200;
       function step(t) {
         if (!t0) t0 = t;
         var k = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - k, 3);
