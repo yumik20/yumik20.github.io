@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CXYRQXWCJ2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-CXYRQXWCJ2');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yumi A.W. Kimura: Products</title>
+  <meta name="description" content="Researcher and builder in human-centered AI for organizations. Research on how AI systems can learn and act on organizational context responsibly, without reducing people to surveillance scores.">
+  <meta property="og:title" content="Yumi A.W. Kimura: Research">
+  <meta property="og:description" content="Researcher and builder in human-centered AI for organizations. How AI systems can learn and act on organizational context responsibly, without reducing people to surveillance scores.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.yumiwillems.com/products.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #FEFDFB;
+      --text: #222;
+      --text-light: #666;
+      --text-faint: #999;
+      --border: #E8E5E0;
+      --accent: #333;
+      --link: #444;
+      --warm: #F7F5F2;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      font-size: 15px;
+    }
+
+    /* ---- NAV ---- */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(254,253,251,0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s;
+    }
+    nav.scrolled { border-bottom-color: var(--border); }
+    .nav-inner {
+      max-width: 860px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 24px;
+    }
+    .nav-name {
+      font-family: 'EB Garamond', serif;
+      font-size: 20px; font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    @media (max-width: 560px) { .nav-inner { flex-wrap: wrap; row-gap: 6px; } .nav-links { gap: 18px; } .nav-links a { white-space: nowrap; } }
+    .nav-links a {
+      text-decoration: none; color: var(--text-light);
+      font-size: 13px; font-weight: 400;
+      letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a.active { color: var(--text); }
+
+    /* ---- HERO ---- */
+    .hero {
+      max-width: 860px; margin: 0 auto;
+      padding: 140px 24px 56px;
+    }
+    .hero-content { text-align: center; }
+    .hero-content h1 {
+      font-family: 'EB Garamond', serif;
+      font-size: 34px; font-weight: 500;
+      line-height: 1.3;
+      letter-spacing: -0.3px;
+      margin-bottom: 18px;
+      max-width: 680px;
+      margin-left: auto; margin-right: auto;
+    }
+    .hero-content .bio {
+      font-size: 15px; line-height: 1.75;
+      color: var(--text-light);
+      max-width: 600px;
+      margin-left: auto; margin-right: auto;
+    }
+    .hero-links {
+      margin-top: 24px;
+      display: flex; gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .hero-links a {
+      font-size: 13px; color: var(--text-light);
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: color 0.2s;
+      padding-bottom: 1px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-links a:hover { color: var(--text); border-bottom-color: var(--text); }
+    .hero-links svg { width: 14px; height: 14px; }
+
+    /* ---- DIVIDER ---- */
+    .divider {
+      max-width: 860px; margin: 0 auto;
+      padding: 0 24px;
+    }
+    .divider hr {
+      border: none; border-top: 1px solid var(--border);
+    }
+
+    /* ---- SECTION ---- */
+    .section {
+      max-width: 860px; margin: 0 auto;
+      padding: 56px 24px;
+    }
+    .section-label {
+      font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 1.8px;
+      color: var(--text-faint);
+      margin-bottom: 28px;
+      padding-left: 12px;
+      border-left: 3px solid var(--text-faint);
+    }
+    .section-label[data-section="statement"] { color: #334155; border-left-color: #334155; }
+    .section-label[data-section="projects"]  { color: #6d28d9; border-left-color: #6d28d9; }
+    .section-label[data-section="grounding"] { color: #0f766e; border-left-color: #0f766e; }
+    .section-label[data-section="focus"]     { color: #b45309; border-left-color: #b45309; }
+    .section-label[data-section="bring"]     { color: #0e7490; border-left-color: #0e7490; }
+    .section-label[data-section="manuscripts"] { color: #334155; border-left-color: #334155; }
+    .section-label[data-section="media"]     { color: #1d4ed8; border-left-color: #1d4ed8; }
+    .section-label[data-section="products"]  { color: #be185d; border-left-color: #be185d; }
+
+    /* ---- PRODUCTS ---- */
+    .products { display: grid; grid-template-columns: 1.15fr 1fr 1fr 1.1fr; }
+    .product { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; align-content: start; padding: 2px 18px 4px; border-left: 1px solid var(--border); color: inherit; text-decoration: none; min-width: 0; }
+    .product:first-child { border-left: none; padding-left: 0; }
+    .product:last-child { padding-right: 0; }
+    .product-logo { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+    .product-logo img { max-width: 100%; max-height: 100%; display: block; border-radius: 10px; }
+    .product-logo img.plain { border-radius: 0; }
+    .product-logo.pair { width: auto; justify-content: flex-start; gap: 8px; }
+    .product-logo.pair img { width: 44px; height: 44px; }
+    .product-name { font-family: 'EB Garamond', serif; font-size: 18px; font-weight: 500; line-height: 1.2; }
+    a.product:hover .product-name { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    .product-meta { font-size: 9.5px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.9px; color: var(--text-faint); margin-top: 4px; }
+    .product-desc { font-size: 12.5px; line-height: 1.55; color: var(--text-light); margin-top: 8px; }
+    .product-stats { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; align-self: start; padding-top: 12px; border-top: 1px solid var(--border); }
+    .pstat { display: flex; flex-direction: column; gap: 1px; }
+    .pnum { font-family: 'EB Garamond', serif; font-size: 24px; font-weight: 500; line-height: 1.1; letter-spacing: -0.3px; color: #be185d; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .pden { color: var(--text-faint); }
+    .plabel { font-size: 11px; line-height: 1.4; color: var(--text-faint); }
+    .reveal { opacity: 0; transform: translateY(10px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    .reveal:nth-child(2) { transition-delay: 0.08s; } .reveal:nth-child(3) { transition-delay: 0.16s; } .reveal:nth-child(4) { transition-delay: 0.24s; } .reveal:nth-child(5) { transition-delay: 0.32s; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+    @media (max-width: 760px) {
+      .products { grid-template-columns: 1fr 1fr; }
+      .product { margin-bottom: 26px; }
+      .product, .product:first-child, .product:last-child { border-left: none; padding: 0 10px 0 0; }
+    }
+
+    /* ---- STATEMENT ---- */
+    .statement p {
+      font-size: 16px; line-height: 1.85;
+      color: var(--text);
+      max-width: 720px;
+    }
+    .statement p + p { margin-top: 18px; }
+
+    /* ---- PROJECT CARD ---- */
+    .project {
+      padding-bottom: 40px;
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+    .project:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .project-cat {
+      font-size: 11px; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 1.2px;
+      color: var(--text-faint);
+      margin-bottom: 8px;
+    }
+    .project h3 {
+      font-family: 'EB Garamond', serif;
+      font-size: 24px; font-weight: 500;
+      line-height: 1.3;
+      letter-spacing: -0.2px;
+      margin-bottom: 18px;
+    }
+    /* ---- FEATURED RESEARCH NOTE ---- */
+    .featured-research { display: flex; gap: 26px; align-items: stretch; padding: 24px; margin: 0 0 42px; border: 1px solid var(--border); border-radius: 10px; background: #f8f7f4; color: inherit; text-decoration: none; transition: border-color 0.2s, background 0.2s; }
+    .featured-research:hover { border-color: #b9b4ad; background: #f5f3ef; }
+    .featured-research img { width: 208px; min-height: 148px; border-radius: 6px; object-fit: cover; background: #fff; flex-shrink: 0; }
+    .featured-research-body { display: flex; flex-direction: column; align-items: flex-start; }
+    .featured-research-kicker { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.25px; color: #6d28d9; margin-bottom: 7px; }
+    .featured-research h2 { font-family: 'EB Garamond', serif; font-size: 25px; line-height: 1.2; font-weight: 500; letter-spacing: -0.2px; margin-bottom: 9px; }
+    .featured-research p { font-size: 14px; line-height: 1.7; color: var(--text-light); }
+    .featured-research-cta { margin-top: auto; padding-top: 16px; font-size: 12.5px; color: var(--text); border-bottom: 1px solid var(--text-light); padding-bottom: 2px; }
+    .project-fig { margin: 26px auto 4px; max-width: 360px; }
+    .project-fig img { width: 100%; border: 1px solid var(--border); border-radius: 8px; display: block; background: #fff; }
+    .project-fig figcaption { font-size: 12px; line-height: 1.55; color: var(--text-faint); margin-top: 9px; }
+    .oilloop { margin: 26px auto 4px; max-width: 380px; }
+    .oilloop svg { width: 100%; display: block; }
+    .oilloop figcaption { font-size: 12px; line-height: 1.55; color: var(--text-faint); margin-top: 9px; }
+    .project h3 .h3-sub { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 1.1px; color: var(--text-faint); margin-left: 10px; vertical-align: 3px; white-space: nowrap; }
+    .project-lede { font-size: 15.5px; line-height: 1.75; color: var(--text); margin: -4px 0 20px; padding-left: 16px; border-left: 2px solid #6d28d9; max-width: 720px; }
+    .project-lede a, .qmen .val a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+    .fig-row { display: grid; grid-template-columns: 1.45fr 1fr; gap: 24px; margin-top: 28px; align-items: start; }
+    .fig-row figure { margin: 0; }
+    .fig-row img { width: 100%; display: block; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+    .fig-row figcaption { font-size: 12px; line-height: 1.55; color: var(--text-faint); margin-top: 9px; }
+    .fig-row figcaption b { color: var(--text-light); font-weight: 600; }
+    @media (max-width: 700px) { .fig-row { grid-template-columns: 1fr; } .project h3 .h3-sub { display: block; margin: 6px 0 0; } }
+    .hero .bio { text-wrap: balance; }
+    .qmen { list-style: none; }
+    .qmen li {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 20px;
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+    }
+    .qmen li:first-child { border-top: none; }
+    .qmen .label {
+      font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 1px;
+      color: var(--text-faint);
+      padding-top: 3px;
+    }
+    .qmen .val {
+      font-size: 14.5px; line-height: 1.7;
+      color: var(--text-light);
+    }
+    .qmen .val strong { color: var(--text); font-weight: 500; }
+    .placeholder {
+      color: #b45309;
+      font-style: italic;
+      background: #fdf6ec;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    /* ---- PLAIN NOTE ---- */
+    .note {
+      font-size: 15.5px; line-height: 1.8;
+      color: var(--text-light);
+      max-width: 720px;
+    }
+    .note strong { color: var(--text); font-weight: 500; }
+
+    /* ---- MEDIA LIST ---- */
+    .medialist { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+    .medialist li { padding: 12px 24px 12px 0; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 3px; }
+    .medialist li:nth-child(-n+2) { border-top: none; }
+    .medialist a, .medialist .mt { font-size: 13.5px; color: var(--text); text-decoration: none; line-height: 1.45; }
+    .medialist a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border); transition: text-decoration-color 0.2s, color 0.2s; }
+    .medialist a:hover { color: var(--text-light); text-decoration-color: var(--text-light); }
+    .medialist .mmeta { font-size: 11.5px; color: var(--text-faint); }
+    @media (max-width: 700px) { .medialist { grid-template-columns: 1fr; } .medialist li:nth-child(2) { border-top: 1px solid var(--border); } }
+
+    /* ---- FOOTER ---- */
+    footer {
+      max-width: 860px; margin: 0 auto;
+      padding: 40px 24px;
+      display: flex; justify-content: space-between;
+      align-items: center;
+      font-size: 12px; color: var(--text-faint);
+    }
+    footer a {
+      color: var(--text-faint); text-decoration: none;
+      transition: color 0.2s;
+    }
+    footer a:hover { color: var(--text-light); }
+    .footer-links { display: flex; gap: 20px; }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 700px) {
+      .hero-content h1 { font-size: 26px; }
+      .qmen li { grid-template-columns: 1fr; gap: 4px; }
+      .qmen .label { padding-top: 0; }
+      .hero-links { flex-wrap: wrap; }
+      .featured-research { flex-direction: column; gap: 18px; padding: 18px; }
+      .featured-research img { width: 100%; min-height: 0; height: 180px; }
+    }
+
+    /* ---- REDESIGN (matches home page) ---- */
+    .hero { display: grid; grid-template-columns: 1fr 300px; gap: 44px; align-items: center; padding-bottom: 24px; }
+    .hero-content { text-align: left; }
+    .hero-content h1 { margin-left: 0; margin-right: 0; max-width: none; font-size: 36px; line-height: 1.2; }
+    .hero .bio { margin-left: 0; margin-right: 0; max-width: none; text-wrap: auto; }
+    .hero-links { justify-content: flex-start; gap: 12px 10px; flex-wrap: wrap; } .hero-links a { font-size: 12.5px; white-space: nowrap; }
+    .toc { border: 1px solid var(--border); border-radius: 10px; background: #fff; padding: 16px 18px 8px; }
+    .toc-h { font-size: 10.5px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--text-faint); margin-bottom: 6px; }
+    .toc a { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--border); text-decoration: none; color: var(--text); }
+    .toc .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); margin-top: 6px; flex: none; }
+    .toc b { display: block; font-size: 13.5px; font-weight: 600; } .toc i { display: block; font-style: normal; font-size: 11.5px; color: var(--text-light); }
+    .toc a:hover b { color: var(--c); }
+    .kick { font-size: 11px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: var(--c); margin-bottom: 12px; }
+    /* products as cards */
+    .products { gap: 0 12px; grid-template-columns: repeat(4, 1fr); }
+    .product, .product:first-child, .product:last-child { border: 1px solid var(--border); border-top: 3px solid #be185d; border-radius: 10px; background: #fff; padding: 18px 16px 16px; }
+    /* project cards */
+    .project { border: 1px solid var(--border) !important; border-top: 3px solid #6d28d9 !important; border-radius: 10px; background: #fff; padding: 24px 24px 22px !important; margin: 0 0 16px !important; }
+    .project-cat { color: #6d28d9; }
+    .qmen.more { border-top: 1px solid var(--border); animation: xin .4s ease; }
+    @keyframes xin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .x-btn { font: inherit; font-size: 12.5px; font-weight: 500; margin-top: 14px; padding: 8px 15px; border: 1px solid var(--text); border-radius: 999px; background: var(--text); color: #fff; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: opacity .2s; }
+    .x-btn:hover { opacity: .82; } .x-ic { font-size: 15px; line-height: 1; }
+    .featured-research { background: #fff; border-top: 3px solid #6d28d9; margin-bottom: 16px; }
+    /* statement + operator */
+    .duo { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; }
+    .duo p { font-size: 14px; line-height: 1.8; color: var(--text-light); margin-bottom: 14px; }
+    .duo .duo-lead { font-family: 'EB Garamond', serif; font-size: 21px; line-height: 1.45; color: var(--text); letter-spacing: -0.1px; }
+    .duo-item { padding: 14px 0 2px; border-top: 1px solid var(--border); } .kick + .duo-item { border-top: none; padding-top: 0; }
+    .duo-lab { font-size: 10.5px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-faint); margin-bottom: 6px; }
+    /* manuscripts */
+    .m-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .m-card { display: flex; flex-direction: column; border: 1px solid var(--border); border-top: 3px solid #334155; border-radius: 10px; background: #fff; padding: 18px 20px 16px; text-decoration: none; color: var(--text); transition: transform .2s, box-shadow .2s; }
+    .m-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.06); }
+    .m-title { font-family: 'EB Garamond', serif; font-size: 19px; line-height: 1.3; font-weight: 500; margin-bottom: 8px; }
+    .m-meta { font-size: 12.5px; color: var(--text-light); margin-bottom: 14px; } .m-more { margin-top: auto; font-size: 12.5px; font-weight: 500; color: #334155; }
+    @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .duo { grid-template-columns: 1fr; gap: 32px; } .m-grid { grid-template-columns: 1fr; } .products { grid-template-columns: 1fr 1fr; gap: 12px; } }
+
+    /* ---- two views: research / products ---- */
+    .toc { padding: 14px 18px 6px; } .toc a { padding: 7px 0; border-top: none; } .toc i { display: none; }
+    .toc-g ~ .toc-g { } .toc-g { font-size: 10.5px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--c); margin: 10px 0 2px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .product, .project { scroll-margin-top: 90px; }
+    .vswitch { scroll-margin-top: 84px; max-width: 860px; margin: 28px auto 0; padding: 0 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .vbtn { font: inherit; text-align: left; cursor: pointer; padding: 14px 18px 13px; border: 1px solid var(--border); border-top: 3px solid var(--border); border-radius: 10px; background: transparent; color: var(--text-light); transition: all .2s; }
+    .vbtn b { display: block; font-family: 'EB Garamond', serif; font-size: 22px; font-weight: 500; color: inherit; line-height: 1.2; }
+    .vbtn span { font-size: 12px; }
+    .vbtn:hover { border-top-color: var(--c); color: var(--text); }
+    .vbtn.on { background: #fff; border-top-color: var(--c); color: var(--text); box-shadow: 0 6px 18px rgba(0,0,0,.05); }
+    .vbtn.on b { color: var(--c); }
+    .js .view { display: none; } .js .view.on { display: block; animation: xin .35s ease; }
+    .stmt p { font-size: 15px; line-height: 1.8; color: var(--text-light); margin-bottom: 14px; max-width: 700px; }
+    .stmt .duo-lead { font-family: 'EB Garamond', serif; font-size: 24px; line-height: 1.4; color: var(--text); max-width: 760px; }
+    .bring3 { display: grid; grid-template-columns: 1fr 1.1fr 1.2fr; gap: 0; }
+    .bring3 .duo-item { border-top: none; border-left: 1px solid var(--border); padding: 2px 18px; }
+    .bring3 .duo-item:first-child { border-left: none; padding-left: 0; } .bring3 .duo-item:last-child { padding-right: 0; }
+    .bring3 p { font-size: 13.5px; line-height: 1.75; color: var(--text-light); }
+    @media (max-width: 760px) { .bring3 { grid-template-columns: 1fr; } .bring3 .duo-item { border-left: none; padding: 12px 0; border-top: 1px solid var(--border); } }
+
+    .vbtn { position: relative; }
+    .nudge { position: absolute; right: 16px; top: 50%; margin-top: -14px; font-style: normal; font-size: 12px; font-weight: 600; letter-spacing: .3px; color: #6d28d9; background: #efe7fd; padding: 5px 11px; border-radius: 999px; animation: nblink 1.3s ease-in-out infinite; pointer-events: none; }
+    .nudge i { display: inline-block; font-style: normal; animation: nhop .65s ease-in-out infinite alternate; }
+    @keyframes nblink { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.94); } }
+    @keyframes nhop { from { transform: translateX(0); } to { transform: translateX(5px); } }
+    .vbtn.on .nudge, .vswitch.seen .nudge { display: none; }
+    @media (prefers-reduced-motion: reduce) { .nudge, .nudge i { animation: none; } }
+    @media (max-width: 760px) { .nudge { position: static; display: inline-block; margin-top: 8px; } .vbtn span { display: block; } }
+
+    .bring-row { display: grid; grid-template-columns: 150px 1fr; gap: 24px; padding: 20px 0; border-top: 1px solid var(--border); }
+    .bring-row:first-child { border-top: none; padding-top: 4px; }
+    .bring-row .duo-lab { margin-top: 4px; }
+    .bring-row p { font-size: 14.5px; line-height: 1.8; color: var(--text-light); margin-bottom: 12px; max-width: 640px; }
+    .bring-row p:last-child { margin-bottom: 0; }
+    @media (max-width: 760px) { .bring-row { grid-template-columns: 1fr; gap: 6px; } }
+    .bring3 p { margin-bottom: 12px; } .bring3 p:last-child { margin-bottom: 0; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-name">Yumi A.W. Kimura</a>
+    <div class="nav-links">
+      <a href="products.html" class="active">Products</a>
+      <a href="research.html">Research</a>
+      <a href="writing.html">Writing</a>
+      <a href="achievements.html">Public Work</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1><span style="color:#be185d">Founder</span> and <span style="color:#0e7490">operator</span>,<br>consumer AI to enterprise.</h1>
+    <p class="bio">I build products that people use in daily life and at work. Over the past decade, I have helped build five products and research systems, from consumer AI at Meitu Japan to enterprise software at LEAD and organizational AI at BehaviorGraph.</p>
+    <p class="bio">I work across the entire product lifecycle, from algorithms and design to go-to-market and business operations. I've built in both well-funded and bootstrapped environments. The resources may differ, but my commitment to building the best product I can remains the same.</p>
+    <p class="bio">Each project below shows what it does, my role, and the results.</p>
+    <div class="hero-links">
+      <a href="index.html">Home</a>
+      <a href="https://www.lead.app">LEAD</a>
+      <a href="https://www.behaviorgraph.com">BehaviorGraph</a>
+      <a href="research.html">Research &rarr;</a>
+    </div>
+  </div>
+  <div class="toc">
+    <div class="toc-h">On this page</div>
+    <div class="toc-g" style="--c:#be185d">Products</div>
+    <a href="#beautyplus" style="--c:#be185d"><span class="dot"></span><span><b>BeautyPlus and MakeupPlus</b></span></a>
+    <a href="#leadbot" style="--c:#be185d"><span class="dot"></span><span><b>LEAD.bot</b></span></a>
+    <a href="#sunrize" style="--c:#be185d"><span class="dot"></span><span><b>Sunrize</b></span></a>
+    <a href="#owm-product" style="--c:#be185d"><span class="dot"></span><span><b>Organizational World Models</b></span></a>
+    <div class="toc-g" style="--c:#334155">Behind the products</div>
+    <a href="#bring" style="--c:#334155"><span class="dot"></span><span><b>Founder, operator, builder</b></span></a>
+  </div>
+</section>
+
+<div class="view on" data-view="products">
+<!-- PRODUCTS -->
+<section class="section" id="products">
+  <div class="section-label" data-section="products">Products</div>
+  <div class="products">
+    <div class="product reveal" id="beautyplus">
+      <div class="product-logo pair"><img src="logo-beautyplus.jpg" alt="BeautyPlus logo"><img src="logo-makeupplus.jpg" alt="MakeupPlus logo"></div>
+      <div class="product-name">BeautyPlus and MakeupPlus</div>
+      <div class="product-meta">Meitu · Consumer AI</div>
+      <p class="product-desc">Meitu&rsquo;s AI camera and AR virtual makeup apps. They detect faces, retouch photos and apply makeup on a live camera view. I led Japan localization (algorithms, filters, etc.), go-to-market and partnerships.</p>
+      <div class="product-stats">
+        <div class="pstat"><span class="pnum"><span data-count="20" data-prefix="" data-suffix="M" data-dec="0">20M</span><span class="pden"> / 60M</span></span><span class="plabel">users across Meitu&rsquo;s apps / female population of Japan</span></div>
+        <div class="pstat"><span class="pnum">No. 1</span><span class="plabel">BeautyPlus on Japan&rsquo;s App Store free overall chart, May 2017</span></div>
+        <div class="pstat"><span class="pnum" data-count="365" data-prefix="$" data-suffix="M" data-dec="0">$365M</span><span class="plabel">pre-IPO funding raised by Meitu through its Series C (2015), for 20+ apps and a smartphone line</span></div>
+        <div class="pstat"><span class="pnum" data-count="4.5" data-prefix="~$" data-suffix="B" data-dec="1">~$4.5B</span><span class="plabel">Meitu&rsquo;s valuation at its Hong Kong IPO, December 2016</span></div>
+      </div>
+    </div>
+    <a class="product reveal" id="leadbot" href="https://www.lead.app">
+      <div class="product-logo"><img class="plain" src="logo-lead-mark.png" alt="LEAD logo"></div>
+      <div class="product-name">LEAD.bot</div>
+      <div class="product-meta">LEAD · Launched 2020</div>
+      <p class="product-desc">Coffee chats and onboarding in Slack and Microsoft Teams, with organizational network analysis (ONA). I co-founded LEAD.</p>
+      <div class="product-stats">
+        <div class="pstat"><span class="pnum" data-count="2000" data-prefix="" data-suffix="+" data-dec="0">2,000+</span><span class="plabel">organizations have onboarded LEAD software</span></div>
+        <div class="pstat"><span class="pnum" data-count="300" data-prefix="~" data-suffix="" data-dec="0">~300</span><span class="plabel">of them have more than 1,000 employees</span></div>
+        <div class="pstat"><span class="pnum" data-count="100" data-prefix="" data-suffix="+" data-dec="0">100+</span><span class="plabel">have more than 10,000, some of them Fortune 500 companies</span></div>
+        <div class="pstat"><span class="pnum" data-count="2" data-prefix="~$" data-suffix="M" data-dec="0">~$2M</span><span class="plabel">about $2M in pre-seed funding</span></div>
+      </div>
+    </a>
+    <a class="product reveal" id="sunrize" href="https://slack.com/marketplace/A042ZLZ7UTG-sunrize">
+      <div class="product-logo"><img class="plain" src="logo-sunrize-mark.png" alt="Sunrize logo"></div>
+      <div class="product-name">Sunrize</div>
+      <div class="product-meta">LEAD · Launched 2023</div>
+      <p class="product-desc">Workplace analytics for Slack. It records team presence automatically and analyzes Outlook calendars for meeting patterns and focus time.</p>
+      <div class="product-stats">
+        <div class="pstat"><span class="pnum" data-count="1000" data-prefix="" data-suffix="+" data-dec="0">1,000+</span><span class="plabel">organizations in three years, mostly small and mid-sized businesses</span></div>
+        <div class="pstat"><span class="pnum">Bootstrapped</span><span class="plabel">built and grown without outside funding since its 2023 launch</span></div>
+      </div>
+    </a>
+    <a class="product reveal" id="owm-product" href="https://doi.org/10.2139/ssrn.7590758">
+      <div class="product-logo"><img class="plain" src="logo-behaviorgraph.svg" alt="BehaviorGraph logo"></div>
+      <div class="product-name">Organizational World Models</div>
+      <div class="product-meta">BehaviorGraph · Research</div>
+      <p class="product-desc">Answers how an organization works without reading workplace content. Tested on nine tasks against agents built on Claude Fable 5.1 and GPT-6 Astra.</p>
+      <div class="product-stats">
+        <div class="pstat"><span class="pnum">5 of 9</span><span class="plabel">tasks where it scored better than both Claude Fable 5.1 and GPT-6 Astra</span></div>
+        <div class="pstat"><span class="pnum">3 of 9</span><span class="plabel">tasks where its error was lower than every agent run</span></div>
+        <div class="pstat"><span class="pnum" data-count="0.809" data-prefix="" data-suffix="" data-dec="3">0.809</span><span class="plabel">AUC on 17 held-out companies</span></div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- OPERATOR & RESEARCHER -->
+<section class="section" id="bring" style="padding-top: 8px;">
+  <div class="kick" style="--c:#0e7490">Behind the Products</div>
+  <div class="bring3">
+    <div class="duo-item"><div class="duo-lab">Founder</div>
+      <p>Since 2019 I have built LEAD, organizational-intelligence software that more than 2,000 organizations have onboarded. In 2026 I co-founded BehaviorGraph. While building LEAD I interviewed more than 3,000 people, spoke with investors, operators and HR professionals, and kept refining the product from user feedback and observed workplace behavior.</p>
+      <p>The questions I met along the way led me to study human resource management, change management, organizational science, data science and knowledge management. Those fields, combined with my work as a founder and product builder, set my research direction.</p>
+      <p>My research questions come from live organizational systems, real human behavior and problems I have met firsthand, not from theory alone.</p>
+    </div>
+    <div class="duo-item"><div class="duo-lab">Operator + product leader</div>
+      <p>At Meitu (美图) Japan, I served as both founding country manager and product manager, building the local business from the ground up. My responsibilities spanned incorporation, hiring, operations, product strategy, algorithm development, and brand building, including expanding our B2C business into B2B.</p>
+      <p>During my time at Meitu, our apps became household names among young women in Japan, pioneering consumer AI long before it became mainstream. A decade later, Meitu ranks #22 on a16z's 2026 Top 50 Gen AI Mobile Apps by monthly active users, something I remain proud of.</p>
+      <p>Working across Japan, China, and the United States taught me that building successful technology requires more than technical performance. Language, culture, user behavior, and organizational context all shape how technology is adopted and used.</p>
+    </div>
+    <div class="duo-item"><div class="duo-lab">Builder + researcher</div>
+      <p>My philosophy as a founder is simple: when I have the resources, I bring in the best people. When I don't, I develop the skills to solve the problem myself. Either way, the problem needs to be solved.</p>
+      <p>When I first arrived in Silicon Valley, YC challenged my approach to product development, shaped by my experience in Asian markets. I responded by auditing MBA classes at Stanford and studying product management at Berkeley. When investors pushed me on data questions I couldn't answer on the spot, I committed 35 hours a week to a six-month data science program at Berkeley.</p>
+      <p>I bring that same mindset to research today. I turn ideas into working systems and test them through held-out, leakage-controlled evaluations. When evaluating agentic workflows, I look beyond token consumption and benchmark scores to ask: What level of human expertise can this system match?</p>
+      <p>Real-world problems drive my research, and research expands what I can build.</p>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>&copy; 2026 Yumi A.W. Kimura</span>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="https://github.com/yumik20">GitHub</a>
+    <a href="https://academiccommons.columbia.edu/doi/10.7916/9da8-c532">Papers</a>
+  </div>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 10);
+  });
+</script>
+
+<script>
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var cards = document.querySelectorAll('.reveal');
+    function fmt(v, dec) { return dec > 0 ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US'); }
+    function count(el) {
+      var end = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || '0', 10);
+      var pre = el.dataset.prefix || '', suf = el.dataset.suffix || '', t0 = null, dur = 2200;
+      function step(t) {
+        if (!t0) t0 = t;
+        var k = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = pre + fmt(end * e, dec) + suf;
+        if (k < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    function show(card) {
+      card.classList.add('in');
+      if (!reduce) card.querySelectorAll('[data-count]').forEach(count);
+    }
+    if (!('IntersectionObserver' in window) || reduce) { cards.forEach(function (c) { c.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { show(en.target); io.unobserve(en.target); } });
+    }, { threshold: 0.25 });
+    cards.forEach(function (c) { io.observe(c); });
+  })();
+</script>
+
+<script>
+document.querySelectorAll('.x-btn').forEach(function(b){b.addEventListener('click',function(){var m=document.getElementById(b.dataset.t),o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',o);b.querySelector('.x-txt').textContent=o?'Show less':b.dataset.open;b.querySelector('.x-ic').textContent=o?'\u2212':'+';});});
+</script>
+<script>document.documentElement.classList.add('js');</script>
+</body>
+</html>
