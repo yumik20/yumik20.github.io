@@ -425,6 +425,106 @@
       .hero-links { flex-wrap: wrap; }
       .photo-strip { grid-template-columns: repeat(2, 1fr); }
     }
+
+    /* ---- REDESIGN: split hero, stats, founder/researcher halves ---- */
+    .hero { padding: 120px 24px 0; }
+    .hero-intro { grid-template-columns: 1fr 330px; gap: 44px; align-items: center; }
+    .hero-content { text-align: left; }
+    .hero-content h1 { margin-left: 0; font-size: 40px; line-height: 1.18; }
+    .hero-content h1 .h-f { color: #be185d; } .hero-content h1 .h-r { color: #6d28d9; }
+    .hero-content .bio { margin-left: 0; max-width: none; font-size: 14.5px; }
+    .hero-links { justify-content: flex-start; }
+    .hero-mosaic { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; border-radius: 10px; overflow: hidden; }
+    .hero-mosaic img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; background: var(--warm); }
+    .statband { max-width: 860px; margin: 44px auto 0; padding: 0 24px; }
+    .statband-in { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .sb { padding: 18px 16px 16px; border-left: 1px solid var(--border); }
+    .sb:first-child { border-left: none; padding-left: 0; }
+    .sb-num { font-family: 'EB Garamond', serif; font-size: 32px; font-weight: 500; line-height: 1.1; letter-spacing: -0.5px; }
+    .sb-lab { font-size: 12px; line-height: 1.45; color: var(--text-light); margin-top: 4px; }
+    .halves { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+    .half { padding: 18px 16px 16px !important; } .half .row { gap: 10px; align-items: flex-start; } .half .row-arrow { display: none; } .half .row img, .half .row-ix { width: 28px; height: 28px; } .half .row-ix { font-size: 19px; line-height: 28px; } .half .row-name { font-size: 13px; } .half .row-fact { font-size: 11.5px; } .half-head { font-size: 24px !important; } .half-sub { font-size: 12.5px !important; min-height: 58px; }
+    .half { border: 1px solid var(--border); border-top: 3px solid var(--c); border-radius: 10px; background: #fff; padding: 22px 22px 18px; display: flex; flex-direction: column; }
+    .half-kicker { font-size: 11px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: var(--c); }
+    .half-head { font-family: 'EB Garamond', serif; font-size: 27px; font-weight: 500; line-height: 1.2; letter-spacing: -0.3px; margin: 4px 0 4px; }
+    .half-sub { font-size: 13px; line-height: 1.55; color: var(--text-light); margin-bottom: 12px; }
+    .row { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--border); text-decoration: none; color: var(--text); }
+    .row img { width: 34px; height: 34px; object-fit: contain; border-radius: 8px; flex: none; }
+    .row img.plain { border-radius: 0; }
+    .row-ix { width: 34px; flex: none; font-family: 'EB Garamond', serif; font-size: 22px; color: var(--c); text-align: center; }
+    .row-name { font-size: 14px; font-weight: 600; line-height: 1.3; }
+    .row-fact { font-size: 12px; line-height: 1.45; color: var(--text-light); }
+    .row:hover .row-name { color: var(--c); }
+    .row-arrow { margin-left: auto; color: var(--text-faint); font-size: 14px; transition: transform .2s, color .2s; }
+    .row:hover .row-arrow { transform: translateX(3px); color: var(--c); }
+    .half-more { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); font-size: 13px; font-weight: 500; color: var(--c); text-decoration: none; }
+    .half-more:hover { text-decoration: underline; }
+    .fp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 24px; margin-bottom: 24px; }
+    .fp-grid .featured-post { flex-direction: column; gap: 12px; margin: 0; padding: 0; border: none; }
+    .fp-grid .fp-img { width: 100%; height: 150px; }
+    .fp-grid .fp-title { font-size: 19px; }
+    .pw-logos { display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px; margin: 20px 0 22px; }
+    .pw-logos img { width: 100%; aspect-ratio: 1/1; object-fit: contain; border-radius: 6px; }
+    @media (max-width: 700px) {
+      .hero-intro { grid-template-columns: 1fr; } .hero-content h1 { font-size: 30px; white-space: normal; }
+      .statband-in { grid-template-columns: 1fr 1fr; } .sb:nth-child(3) { border-left: none; padding-left: 0; } .sb:nth-child(n+3) { border-top: 1px solid var(--border); }
+      .halves { grid-template-columns: 1fr; } .fp-grid { grid-template-columns: 1fr; } .pw-logos { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    /* ---- colourful cards; stat band in the same card shape ---- */
+    .halves-in { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .halves { margin-top: 14px; }
+    .statband-in { border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+    .sb, .sb:first-child { padding: 16px 16px 14px; }
+    @media (max-width: 700px) { .halves-in { grid-template-columns: 1fr; } }
+
+    /* ---- spacing + hero photos + lower cards ---- */
+    .halves { margin-top: 40px; }
+    .hero-intro { grid-template-columns: 1fr 380px; gap: 36px; } .hero-content h1 { font-size: 35px; white-space: nowrap; }
+    .hero-mosaic { grid-template-columns: 1fr 1fr; }
+    .hero-mosaic img { aspect-ratio: 4/3; }
+    .lower { max-width: 860px; margin: 12px auto 0; padding: 0 24px; display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .lower .half { padding: 20px 22px 18px !important; }
+    .lower .half-sub { min-height: 0; font-size: 13.5px !important; line-height: 1.7; max-width: 680px; }
+    .lower .half-sub a { color: inherit; text-underline-offset: 3px; }
+    .lower .pw-logos { margin: 6px 0 16px; }
+    .lower .half-more { border-top: none; padding-top: 0; }
+
+    /* ---- air: only the three cards are boxed ---- */
+    .hero { padding-top: 140px; }
+    .statband { margin-top: 72px; }
+    .statband-in { border: none; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); border-radius: 0; background: transparent; }
+    .sb { padding: 22px 18px 20px; } .sb:first-child { padding: 22px 18px 20px 0; }
+    .halves { margin-top: 64px; }
+    .halves-in { gap: 16px; }
+    .halves .half { padding: 24px 20px 20px !important; }
+    .lower { margin-top: 88px; gap: 80px; }
+    .lower .half { border: none !important; background: transparent; border-radius: 0; padding: 0 !important; }
+    .lower .half-head { font-size: 27px !important; margin-bottom: 8px; }
+    .lower .half-sub { font-size: 15px !important; line-height: 1.8; margin-top: 10px; }
+    .lower .pw-logos { margin: 22px 0 24px; gap: 16px; }
+    .lower .half-more { display: inline-block; }
+    .newsletter-wrap { margin-top: 88px; }
+
+    .statband-in { grid-template-columns: repeat(5, 1fr) !important; }
+    .sb { padding: 22px 14px 20px; } .sb-num { font-size: 29px; white-space: nowrap; } .sb-lab { font-size: 11.5px; }
+    @media (max-width: 700px) { .statband-in { grid-template-columns: 1fr 1fr !important; } .sb { border-left: none !important; padding-left: 0 !important; border-top: 1px solid var(--border); } .sb:first-child, .sb:nth-child(2) { border-top: none; } }
+
+    /* ---- stat row: centred, no grid lines ---- */
+    .statband-in { border: none !important; gap: 8px; align-items: start; }
+    .sb, .sb:first-child { border: none !important; padding: 0 6px !important; text-align: center; }
+    .sb-num { font-size: 38px; line-height: 1; letter-spacing: -0.5px; white-space: nowrap; }
+    .sb-num::after { content: ""; display: block; width: 22px; height: 2px; background: #be185d; margin: 14px auto 12px; border-radius: 2px; }
+    .sb:nth-child(2) .sb-num::after { background: #6d28d9; } .sb:nth-child(3) .sb-num::after { background: #1d4ed8; }
+    .sb:nth-child(4) .sb-num::after { background: #0f766e; } .sb:nth-child(5) .sb-num::after { background: #b45309; }
+    .sb-lab { font-size: 12px; line-height: 1.55; margin: 0 auto; max-width: 150px; }
+    @media (max-width: 700px) { .sb { border-top: none !important; padding: 14px 6px !important; } }
+
+    .statband-in { grid-template-columns: repeat(3, 1fr) !important; row-gap: 44px !important; }
+    .sb-lab { max-width: 210px; }
+    @media (max-width: 700px) { .statband-in { grid-template-columns: 1fr 1fr !important; row-gap: 20px !important; } }
+    .sb:nth-child(6) .sb-num::after { background: #334155; }
+    @media (max-width: 700px) { .hero-intro { grid-template-columns: 1fr !important; } .hero-content h1 { white-space: normal; font-size: 30px; } .hero { padding-top: 110px; } }
   </style>
 </head>
 <body>
@@ -445,7 +545,7 @@
 <section class="hero">
   <div class="hero-intro">
 <div class="hero-content">
-      <h1>Founder in practice. Researcher by discipline.</h1>
+      <h1><span class="h-f">Founder</span> in practice.<br><span class="h-r">Researcher</span> by discipline.</h1>
       <p class="bio">
         I've built companies from the inside, from Meitu Japan as founding Country Manager to <a href="https://www.behaviorgraph.com">BehaviorGraph</a> and <a href="https://www.lead.app">LEAD</a> as cofounder. I work across the parts most people separate: designing products, managing teams, running operations, and modeling behavioral data. My Columbia research produced the Organizational Intelligence Loop (OIL), a framework for how organizations become legible to AI. Recognized contributor to <a href="https://github.com/openclaw">OpenClaw</a>.
       </p>
@@ -468,148 +568,86 @@
         </a>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- PHOTO STRIP — speaking, press, stage -->
-<div class="photo-strip">
+    <div class="hero-mosaic">
   <img src="https://static.wixstatic.com/media/2af2f1_416b7c9747ee43bdb02952215b037f6e~mv2.jpg/v1/fill/w_430,h_322,al_c,q_80,enc_avif,quality_auto/photo.jpg" alt="Beyond the Frontier conference, NYC">
   <img src="https://static.wixstatic.com/media/2af2f1_221304a2ef3f4d25ad092384591c9bd2~mv2.png/v1/fill/w_430,h_322,al_c,q_85,enc_avif,quality_auto/BRIDGE.png" alt="Alchemist Accelerator, BRIDGE feature">
   <img src="https://static.wixstatic.com/media/2af2f1_65366c3bcb464d8eab8afbab51ad4686~mv2.png/v1/fill/w_430,h_322,al_c,q_85,enc_avif,quality_auto/meitu.png" alt="Meitu press event, Tokyo">
   <img src="https://static.wixstatic.com/media/2af2f1_8ef0d004fce04b84a8aa2f6193b7c6b4~mv2.png/v1/fill/w_430,h_322,al_c,q_85,enc_avif,quality_auto/panel.png" alt="Panel discussion">
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER / RESEARCHER -->
+<div class="halves"><div class="halves-in">
+  <div class="half" id="products" style="--c:#be185d">
+    <div class="half-kicker">Founder in practice</div>
+    <div class="half-head">Products</div>
+    <p class="half-sub">Consumer AI at Meitu Japan, then enterprise software at LEAD and BehaviorGraph.</p>
+    <a class="row" href="research.html#products"><img src="logo-beautyplus.jpg" alt="BeautyPlus logo"><div><div class="row-name">BeautyPlus</div><div class="row-fact">No. 1 free app on Japan's App Store, May 2017</div></div><span class="row-arrow">&rarr;</span></a>
+    <a class="row" href="research.html#products"><img src="logo-makeupplus.jpg" alt="MakeupPlus logo"><div><div class="row-name">MakeupPlus</div><div class="row-fact">AR virtual makeup on a live camera view</div></div><span class="row-arrow">&rarr;</span></a>
+    <a class="row" href="research.html#products"><img class="plain" src="logo-lead.png" alt="LEAD logo"><div><div class="row-name">LEAD.bot</div><div class="row-fact">2,000+ organizations onboarded</div></div><span class="row-arrow">&rarr;</span></a>
+    <a class="row" href="research.html#products"><img class="plain" src="logo-sunrize.png" alt="Sunrize logo"><div><div class="row-name">Sunrize</div><div class="row-fact">1,000+ organizations in three years, bootstrapped</div></div><span class="row-arrow">&rarr;</span></a>
+    <a class="row" href="research.html#products"><img class="plain" src="logo-behaviorgraph.svg" alt="BehaviorGraph logo"><div><div class="row-name">Organizational World Models</div><div class="row-fact">Better than Claude Fable 5.1 and GPT-6 Astra agents on 5 of 9 tasks</div></div><span class="row-arrow">&rarr;</span></a>
+    <a class="half-more" href="research.html#products">See the products &rarr;</a>
+  </div>
+  <div class="half" id="research" style="--c:#6d28d9">
+    <div class="half-kicker">Researcher by discipline</div>
+    <div class="half-head">Research</div>
+    <p class="half-sub">How AI can learn and act on the real organization, without turning people into surveillance scores.</p>
+    <a class="row" href="research.html#projects"><span class="row-ix">1</span><div><div class="row-name">Organizational Intelligence Loop (OIL)</div><div class="row-fact">Socio-technical framework from my Columbia research</div></div><span class="row-arrow">&rarr;</span></a>
+    <a class="row" href="research.html#projects"><span class="row-ix">2</span><div><div class="row-name">Organizational World Model (OWM)</div><div class="row-fact">How organizations work and change</div></div><span class="row-arrow">&rarr;</span></a>
+    <a class="row" href="research.html#projects"><span class="row-ix">3</span><div><div class="row-name">Multi-Agent Orchestration Testbed</div><div class="row-fact">Coordination and human oversight</div></div><span class="row-arrow">&rarr;</span></a>
+    <a class="row" href="https://doi.org/10.2139/ssrn.7590758"><span class="row-ix">&#9656;</span><div><div class="row-name">Organizational World Models preprint</div><div class="row-fact">SSRN, 2026, under revision</div></div><span class="row-arrow">&rarr;</span></a>
+    <a class="half-more" href="research.html">Read the research &rarr;</a>
+  </div>
+  <div class="half" id="writing" style="--c:#1d4ed8">
+    <div class="half-kicker">Thinking in public</div>
+    <div class="half-head">Writing</div>
+    <p class="half-sub">Essays on enterprise AI and organizations, a book and an interactive map.</p>
+    <a class="row" href="organizational-intelligence-oil-lbm.html"><span class="row-ix">1</span><div><div class="row-name">From a Billion Workplace Interactions to an Organizational World Model</div><div class="row-fact">Jul 2026 &middot; 11 min read</div></div></a>
+    <a class="row" href="https://map.behaviorgraph.com/"><span class="row-ix">2</span><div><div class="row-name">Silicon Valley AI Leadership Map</div><div class="row-fact">Book and interactive map, 2026</div></div></a>
+    <a class="row" href="https://www.behaviorgraph.com/blog/posts/landscape-missing-layer.html"><span class="row-ix">3</span><div><div class="row-name">The Layer Every Enterprise AI Platform Is Missing</div><div class="row-fact">Mar 2026 &middot; 18 min read</div></div></a>
+    <a class="row" href="https://www.behaviorgraph.com/blog/posts/graphrag-behavioral-layer.html"><span class="row-ix">4</span><div><div class="row-name">Your AI Agents Route to the Wrong Person. Here's the Missing Layer.</div><div class="row-fact">Apr 2026 &middot; 10 min read</div></div></a>
+    <a class="half-more" href="writing.html">Read all writing &rarr;</a>
+  </div>
+</div></div>
+
+<!-- STATS -->
+<div class="statband"><div class="statband-in">
+  <div class="sb"><div class="sb-num">At 18</div><div class="sb-lab">when I co-founded my first business in Shanghai: translation, tour guiding and real estate</div></div>
+  <div class="sb"><div class="sb-num">In my 20s</div><div class="sb-lab">when I received the O&#8209;1A, the U.S. visa for extraordinary ability in business</div></div>
+  <div class="sb"><div class="sb-num">3</div><div class="sb-lab">Trilingual in Japanese, Chinese and English, with 10+ years lived in each of Japan, China and the U.S.</div></div>
+  <div class="sb"><div class="sb-num">5</div><div class="sb-lab">products built or led, consumer AI to enterprise</div></div>
+  <div class="sb"><div class="sb-num">2</div><div class="sb-lab">U.S. patent applications pending in AI</div></div>
+  <div class="sb"><div class="sb-num">#22</div><div class="sb-lab">Meitu on a16z's Top 50 Gen AI Mobile Apps, 2026</div></div>
+</div></div>
+
+<!-- PUBLIC WORK + ABOUT (cards) -->
+<div class="lower">
+  <div class="half" style="--c:#0f766e">
+    <div class="half-kicker">On stage and in the press</div>
+    <p class="half-sub">Features in Nikkei, NHK, and TechCrunch Japan. Talks at Wharton, Washington University Olin, and the Beyond the Frontier summit at Microsoft NYC.</p>
+  <div class="pw-logos">
+    <img src="https://static.wixstatic.com/media/2af2f1_ba75290dc8c1498794bf7f4865149872~mv2.png/v1/crop/x_97,y_88,w_713,h_714/fill/w_80,h_80,al_c,q_85,enc_avif,quality_auto/techcrunch.png" alt="TechCrunch">
+    <img src="https://static.wixstatic.com/media/2af2f1_9dc2756c51e64680af1aa40c1400f30f~mv2.png/v1/fill/w_80,h_80,al_c,q_85,enc_avif,quality_auto/bridge.png" alt="BRIDGE">
+    <img src="https://static.wixstatic.com/media/2af2f1_8eaed65f31fd4346833eed71e341ec4e~mv2.png/v1/crop/x_12,y_0,w_756,h_756/fill/w_80,h_80,al_c,q_85,enc_avif,quality_auto/nhk.png" alt="NHK">
+    <img src="https://static.wixstatic.com/media/2af2f1_3321b60804e7497a9e15421908373f8b~mv2.png/v1/crop/x_4,y_0,w_204,h_204/fill/w_80,h_80,al_c,q_85,enc_avif,quality_auto/nippontv.png" alt="Nippon TV">
+    <img src="https://static.wixstatic.com/media/2af2f1_5bcd255d9ab744f0816423fe97586879~mv2.png/v1/crop/x_7,y_0,w_273,h_273/fill/w_80,h_80,al_c,q_85,enc_avif,quality_auto/nikkei.png" alt="Nikkei">
+    <img src="https://static.wixstatic.com/media/2af2f1_971968ea2f824693ad195415de75c728~mv2.png/v1/crop/x_6,y_0,w_680,h_680/fill/w_80,h_80,al_c,q_85,enc_avif,quality_auto/insightssuccess.png" alt="Insights Success">
+    <img src="https://static.wixstatic.com/media/2af2f1_9265475620ef4060a87bd21df602500a~mv2.png/v1/fill/w_80,h_80,al_c,q_85,enc_avif,quality_auto/thriveglobal.png" alt="Thrive Global">
+    <img src="https://static.wixstatic.com/media/2af2f1_b799423f71844255bd3c8deb119bb242~mv2.png/v1/fill/w_80,h_80,al_c,q_85,enc_avif,quality_auto/japantimes.png" alt="Japan Times">
+  </div>
+    <a class="half-more" href="achievements.html">See public work &rarr;</a>
+  </div>
+  <div class="half" id="about" style="--c:#334155">
+    <div class="half-kicker">About</div>
+    <div class="half-head">Yumi A.W. Kimura</div>
+    <p class="half-sub">I'm Yumi A.W. Kimura, a researcher and founder/operator working at the intersection of human-centered AI and organizational intelligence. I cofounded <a href="https://www.lead.app">LEAD</a> and <a href="https://www.behaviorgraph.com">BehaviorGraph</a>, and my Columbia research produced the <a href="https://academiccommons.columbia.edu/doi/10.7916/9da8-c532">Organizational Intelligence Loop (OIL)</a>, a framework for bringing organizational context into enterprise AI. I'm trilingual and based between New York and San Francisco. Most of what I publish starts as a question I can't find a good answer to.</p>
+    <a class="half-more" href="achievements.html">The full story, talks, and press &rarr;</a>
+  </div>
 </div>
 
-<div style="height: 56px;"></div>
-<div class="divider"><hr></div>
-
-<!-- PRODUCTS (logo row, links to research.html#products) -->
-<section class="section" id="products" style="padding-bottom: 0;">
-  <div class="section-label" data-section="products">Products</div>
-  <div class="logo-row">
-    <a class="logo-item" href="research.html#products"><img src="logo-beautyplus.jpg" alt="BeautyPlus logo"><span class="ln">BeautyPlus</span><span class="lm">Meitu</span></a>
-    <a class="logo-item" href="research.html#products"><img src="logo-makeupplus.jpg" alt="MakeupPlus logo"><span class="ln">MakeupPlus</span><span class="lm">Meitu</span></a>
-    <a class="logo-item" href="research.html#products"><img class="plain" src="logo-lead.png" alt="LEAD logo"><span class="ln">LEAD.bot</span><span class="lm">LEAD</span></a>
-    <a class="logo-item" href="research.html#products"><img class="plain" src="logo-sunrize.png" alt="Sunrize logo"><span class="ln">Sunrize</span><span class="lm">LEAD</span></a>
-    <a class="logo-item" href="research.html#products"><img class="plain" src="logo-behaviorgraph.svg" alt="BehaviorGraph logo"><span class="ln">Organizational World Models</span><span class="lm">BehaviorGraph</span></a>
-  </div>
-  <p style="margin-top:22px;">
-    <a href="research.html#products" style="font-size:13px; color:var(--text); text-decoration:none; border-bottom:1px solid var(--text-light); padding-bottom:2px;">See the products &rarr;</a>
-  </p>
-</section>
-
-<div style="height: 56px;"></div>
-<div class="divider"><hr></div>
-
-<!-- RESEARCH (teaser, links to full research.html) -->
-<section class="section" id="research" style="padding-bottom: 0;">
-  <div class="section-label" data-section="research">Research</div>
-  <p style="font-family:'EB Garamond',serif; font-size:23px; font-weight:500; line-height:1.4; letter-spacing:-0.2px; max-width:660px; margin-bottom:8px;">
-    Researcher and builder in human-centered AI for organizations.
-  </p>
-  <p style="font-size:15px; line-height:1.75; color:var(--text-light); max-width:620px; margin:0 0 24px;">
-    I research how AI can learn and act on the real organization, the expertise, trust, and influence that actually move work, without turning people into surveillance scores. The questions come from building real systems at scale since 2019, and these projects are where I answer them.
-  </p>
-  <ul class="post-list">
-    <li>
-      <a href="research.html#projects">Organizational Intelligence Loop (OIL)</a>
-      <span class="pl-meta">Socio-technical framework</span>
-    </li>
-    <li>
-      <a href="research.html#projects"><span class="upd">Organizational World Model (OWM)</span></a>
-      <span class="pl-meta"><span class="upd">How organizations work and change</span></span>
-    </li>
-    <li>
-      <a href="research.html#projects">Multi-Agent Orchestration Testbed</a>
-      <span class="pl-meta">Coordination + human oversight</span>
-    </li>
-  </ul>
-  <p style="margin-top:22px;">
-    <a href="research.html" style="font-size:13px; color:var(--text); text-decoration:none; border-bottom:1px solid var(--text-light); padding-bottom:2px;">Read the research &rarr;</a>
-  </p>
-</section>
-
-<div class="divider"><hr></div>
-
-<!-- FEATURED WRITING -->
-<section class="section" id="writing">
-  <div class="section-label" data-section="writing">Selected Research &amp; Writing</div>
-
-  <div class="featured-post">
-    <img class="fp-img" src="organizational-intelligence-oil-lbm-illustration.jpg" alt="Illustration of formal enterprise records and a living behavioral network connected through a model and governance loop">
-    <div class="fp-body">
-      <div class="fp-cat" data-type="research">Enterprise AI · Organizational Intelligence</div>
-      <h2 class="fp-title"><a href="organizational-intelligence-oil-lbm.html">From a Billion Workplace Interactions to an Organizational World Model</a></h2>
-      <p class="fp-excerpt">How authorized behavioral signals accumulated through LEAD became a cross-company model, first called the Large Behavior Model and now the Organizational World Model, and the OIL architecture for governed agent management.</p>
-      <div class="fp-meta">Jul 2026, updated Nov 2026 &middot; 11 min read</div>
-    </div>
-  </div>
-
-  <div class="featured-post">
-    <img class="fp-img" src="https://map.behaviorgraph.com/og-card.png" alt="Silicon Valley AI Leadership Map — 473 people, 1,794 public ties, one map">
-    <div class="fp-body">
-      <div class="fp-cat" data-type="project">Book + Interactive Map</div>
-      <h2 class="fp-title"><a href="https://map.behaviorgraph.com/">Silicon Valley AI Leadership Map</a></h2>
-      <p class="fp-excerpt">An interactive map of 473 people and 1,794 public ties across the AI industry, with a companion book on how the people behind AI became influential, what ties them together, how their companies depend on one another, and where they disagree.</p>
-      <div class="fp-meta">2026 &middot; Book + Interactive</div>
-    </div>
-  </div>
-
-  <div class="featured-post">
-    <img class="fp-img" src="https://i.imgur.com/EHhwuBs.jpeg" alt="The Layer Every Enterprise AI Platform Is Missing">
-    <div class="fp-body">
-      <div class="fp-cat" data-type="landscape">Enterprise AI · Market Landscape</div>
-      <h2 class="fp-title"><a href="https://www.behaviorgraph.com/blog/posts/landscape-missing-layer.html">The Layer Every Enterprise AI Platform Is Missing</a></h2>
-      <p class="fp-excerpt">How every major enterprise AI category converges on the same blind spot, and why closing that gap represents an entirely new product category.</p>
-      <div class="fp-meta">Mar 2026 &middot; 18 min read</div>
-    </div>
-  </div>
-
-  <div class="featured-post">
-    <img class="fp-img" src="https://www.behaviorgraph.com/static/blog-context-layer-feedback-loop.png" alt="Your AI Agents Route to the Wrong Person">
-    <div class="fp-body">
-      <div class="fp-cat" data-type="technical">Enterprise AI · Technical</div>
-      <h2 class="fp-title"><a href="https://www.behaviorgraph.com/blog/posts/graphrag-behavioral-layer.html">Your AI Agents Route to the Wrong Person. Here's the Missing Layer.</a></h2>
-      <p class="fp-excerpt">Why agents fail at routing despite solid retrieval systems, and how behavioral context is the overlooked solution to organizational intelligence gaps.</p>
-      <div class="fp-meta">Apr 2026 &middot; 10 min read</div>
-    </div>
-  </div>
-
-  <p style="margin-top:4px;">
-    <a href="writing.html" style="font-size:13px; color:var(--text); text-decoration:none; border-bottom:1px solid var(--text-light); padding-bottom:2px;">Read all writing &rarr;</a>
-  </p>
-
-</section>
-
-<div class="divider"><hr></div>
-
-<!-- PUBLIC WORK TEASER -->
-<section class="section">
-  <div class="section-label" data-section="recognition">Public Work</div>
-  <p style="font-family:'EB Garamond',serif; font-size:23px; font-weight:500; line-height:1.4; letter-spacing:-0.2px; max-width:660px; margin-bottom:8px;">
-    Talks, press, and recognition.
-  </p>
-  <p style="font-size:15px; line-height:1.75; color:var(--text-light); max-width:620px; margin:0 0 18px;">
-    A product I led ranked #26 on a16z's Top 50 Gen AI apps. Features in Nikkei, NHK, and TechCrunch Japan. Talks at Wharton, Washington University Olin, and the Beyond the Frontier summit at Microsoft NYC.
-  </p>
-  <p>
-    <a href="achievements.html" style="font-size:13px; color:var(--text); text-decoration:none; border-bottom:1px solid var(--text-light); padding-bottom:2px;">See public work &rarr;</a>
-  </p>
-</section>
-
-
-
-<div class="divider"><hr></div>
-
-<!-- ABOUT -->
-<section class="section" id="about">
-  <div class="section-label" data-section="about">About</div>
-  <p style="font-size:15px; line-height:1.85; color:var(--text-light); max-width:680px;">
-    I'm Yumi A.W. Kimura, a researcher and founder/operator working at the intersection of human-centered AI and organizational intelligence. I cofounded <a href="https://www.lead.app" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">LEAD</a> and <a href="https://www.behaviorgraph.com" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">BehaviorGraph</a>, and my Columbia research produced the <a href="https://academiccommons.columbia.edu/doi/10.7916/9da8-c532" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Organizational Intelligence Loop (OIL)</a>, a framework for bringing organizational context into enterprise AI. I'm trilingual and based between New York and San Francisco. Most of what I publish starts as a question I can't find a good answer to.
-  </p>
-  <p style="margin-top:14px;">
-    <a href="achievements.html" style="font-size:13px; color:var(--text); text-decoration:none; border-bottom:1px solid var(--text-light); padding-bottom:2px;">The full story, talks, and press &rarr;</a>
-  </p>
-</section>
+<div style="height: 88px;"></div>
 
 <!-- NEWSLETTER -->
 <section class="section" style="padding-top: 0;">
