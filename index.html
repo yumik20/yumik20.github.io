@@ -166,6 +166,17 @@
     .section-label[data-section="elsewhere"]   { color: #b45309; border-left-color: #b45309; }
     .section-label[data-section="about"]       { color: #334155; border-left-color: #334155; }
     .section-label[data-section="research"]    { color: #6d28d9; border-left-color: #6d28d9; }
+    .section-label[data-section="products"]    { color: #be185d; border-left-color: #be185d; }
+
+    /* ---- PRODUCT LOGO ROW ---- */
+    .logo-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .logo-item { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 8px 14px; border: 1px solid var(--border); border-radius: 10px; text-decoration: none; color: var(--text); text-align: center; transition: border-color .2s, transform .2s; }
+    .logo-item:hover { border-color: #be185d; transform: translateY(-2px); }
+    .logo-item img { width: 44px; height: 44px; object-fit: contain; border-radius: 10px; display: block; }
+    .logo-item img.plain { border-radius: 0; }
+    .logo-item .ln { font-size: 13px; font-weight: 600; line-height: 1.3; }
+    .logo-item .lm { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-faint); }
+    @media (max-width: 700px) { .logo-row { grid-template-columns: repeat(2, 1fr); } .logo-item:last-child { grid-column: span 2; } }
 
     /* ---- PHOTO STRIP (new) ---- */
     .photo-strip {
@@ -467,6 +478,24 @@
   <img src="https://static.wixstatic.com/media/2af2f1_65366c3bcb464d8eab8afbab51ad4686~mv2.png/v1/fill/w_430,h_322,al_c,q_85,enc_avif,quality_auto/meitu.png" alt="Meitu press event, Tokyo">
   <img src="https://static.wixstatic.com/media/2af2f1_8ef0d004fce04b84a8aa2f6193b7c6b4~mv2.png/v1/fill/w_430,h_322,al_c,q_85,enc_avif,quality_auto/panel.png" alt="Panel discussion">
 </div>
+
+<div style="height: 56px;"></div>
+<div class="divider"><hr></div>
+
+<!-- PRODUCTS (logo row, links to research.html#products) -->
+<section class="section" id="products" style="padding-bottom: 0;">
+  <div class="section-label" data-section="products">Products</div>
+  <div class="logo-row">
+    <a class="logo-item" href="research.html#products"><img src="logo-beautyplus.jpg" alt="BeautyPlus logo"><span class="ln">BeautyPlus</span><span class="lm">Meitu</span></a>
+    <a class="logo-item" href="research.html#products"><img src="logo-makeupplus.jpg" alt="MakeupPlus logo"><span class="ln">MakeupPlus</span><span class="lm">Meitu</span></a>
+    <a class="logo-item" href="research.html#products"><img class="plain" src="logo-lead.png" alt="LEAD logo"><span class="ln">LEAD.bot</span><span class="lm">LEAD</span></a>
+    <a class="logo-item" href="research.html#products"><img class="plain" src="logo-sunrize.png" alt="Sunrize logo"><span class="ln">Sunrize</span><span class="lm">LEAD</span></a>
+    <a class="logo-item" href="research.html#products"><img class="plain" src="logo-behaviorgraph.svg" alt="BehaviorGraph logo"><span class="ln">Organizational World Models</span><span class="lm">BehaviorGraph</span></a>
+  </div>
+  <p style="margin-top:22px;">
+    <a href="research.html#products" style="font-size:13px; color:var(--text); text-decoration:none; border-bottom:1px solid var(--text-light); padding-bottom:2px;">See the products &rarr;</a>
+  </p>
+</section>
 
 <div style="height: 56px;"></div>
 <div class="divider"><hr></div>
