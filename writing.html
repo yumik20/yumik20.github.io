@@ -34,10 +34,10 @@
       -webkit-font-smoothing: antialiased; font-size: 15px;
     }
     /* NAV */
-    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    #nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100;
       background: rgba(254,253,251,0.92); backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid transparent; transition: border-color 0.3s; }
-    nav.scrolled { border-bottom-color: var(--border); }
+    #nav.scrolled { border-bottom-color: var(--border); }
     .nav-inner { max-width: 860px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; }
     .nav-name { font-family: 'EB Garamond', serif; font-size: 20px; font-weight: 500; color: var(--text); text-decoration: none; }
     .nav-links { display: flex; gap: 28px; align-items: center; }
@@ -49,6 +49,16 @@
     .page-header { max-width: 860px; margin: 0 auto; padding: 130px 24px 48px; }
     .page-header h1 { font-family: 'EB Garamond', serif; font-size: 36px; font-weight: 500; letter-spacing: -0.3px; margin-bottom: 12px; }
     .page-header p { font-size: 15px; color: var(--text-light); max-width: 600px; line-height: 1.7; }
+    /* WRITING INDEX */
+    .writing-index { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--border); }
+    .writing-index h2 { font-size: 14px; font-weight: 500; margin-bottom: 12px; }
+    .writing-index ul { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; }
+    .writing-index a { display: inline-block; padding: 6px 0; font-size: 14px; color: var(--text-light); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 4px; }
+    .writing-index a:hover { color: var(--text); text-decoration-color: currentColor; }
+    .writing-index a:focus-visible, .back-to-index:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+    .section[id], #writing-index { scroll-margin-top: 110px; }
+    .back-to-index { display: inline-block; margin-top: 24px; padding: 6px 0; font-size: 14px; color: var(--text-light); text-underline-offset: 4px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     /* DIVIDER */
     .divider { max-width: 860px; margin: 0 auto; padding: 0 24px; }
     .divider hr { border: none; border-top: 1px solid var(--border); }
@@ -109,6 +119,17 @@
       .fp-img { width: 100%; height: 180px; }
       .post-list li { flex-direction: column; gap: 4px; }
     }
+    .pw-hero { max-width: 860px; margin: 0 auto; padding: 122px 24px 40px; display: grid; grid-template-columns: 1fr 270px; gap: 44px; align-items: start; }
+    .pw-kicker { font-size: 11px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: #1d4ed8; margin-bottom: 12px; }
+    .pw-hero h1 { font-family: 'EB Garamond', serif; font-size: 36px; font-weight: 500; line-height: 1.2; letter-spacing: -0.3px; margin-bottom: 16px; }
+    .pw-hero p { font-size: 15px; color: var(--text-light); line-height: 1.75; }
+    .toc { border: 1px solid var(--border); border-radius: 10px; background: #fff; padding: 14px 18px 8px; }
+    .toc-h { font-size: 10.5px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--text-faint); margin-bottom: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .toc a { display: flex; gap: 10px; align-items: center; padding: 6px 0; text-decoration: none; color: var(--text); }
+    .toc .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
+    .toc b { font-size: 13.5px; font-weight: 600; flex: 1; } .toc em { font-style: normal; font-size: 11.5px; color: var(--text-faint); }
+    .toc a:hover b { color: var(--c); }
+    @media (max-width: 760px) { .pw-hero { grid-template-columns: 1fr; gap: 26px; padding-top: 104px; } .pw-hero h1 { font-size: 30px; } .pw-hero h1 br { display: none; } }
   </style>
 </head>
 <body>
@@ -126,9 +147,21 @@
 </nav>
 
 <!-- PAGE HEADER -->
-<section class="page-header">
-  <h1>Writing</h1>
-  <p>Essays on human-centered AI, organizational intelligence, multi-agent systems, and what it actually takes to make enterprise AI work inside real organizations. Most of it starts as a question I cannot find a good answer to.</p>
+<section class="pw-hero">
+  <div class="pw-hero-l">
+    <div class="pw-kicker">Writing</div>
+    <h1><span style="color:#1d4ed8">Thinking in public</span><br>about AI inside real organizations.</h1>
+    <p>Essays on human-centered AI, organizational intelligence, multi-agent systems, and what it actually takes to make enterprise AI work inside real organizations. Most of it starts as a question I cannot find a good answer to.</p>
+  </div>
+  <aside class="toc" id="writing-index" aria-label="On this page">
+    <div class="toc-h">On this page</div>
+    <a href="#on-substack" style="--c:#FF6719"><span class="dot"></span><b>On Substack</b><em>3</em></a>
+    <a href="#leadership-map" style="--c:#6d28d9"><span class="dot"></span><b>AI Leadership Map</b><em>Project</em></a>
+    <a href="#featured" style="--c:#6d28d9"><span class="dot"></span><b>Featured</b><em>3</em></a>
+    <a href="#ai-organizations" style="--c:#0f766e"><span class="dot"></span><b>AI &amp; Organizations</b><em>4</em></a>
+    <a href="#practice-leadership" style="--c:#1d4ed8"><span class="dot"></span><b>Practice &amp; Leadership</b><em>2</em></a>
+    <a href="#essays" style="--c:#b45309"><span class="dot"></span><b>Essays</b><em>2</em></a>
+  </aside>
 </section>
 
 <div class="divider"><hr></div>
@@ -142,7 +175,7 @@
 </section>
 
 <!-- ON SUBSTACK -->
-<section class="section" style="padding-top: 26px;">
+<section class="section" id="on-substack" style="padding-top: 26px;">
   <div class="section-label" style="color:#FF6719; border-left-color:#FF6719;">On Substack</div>
   <ul class="post-list">
     <li>
@@ -158,12 +191,13 @@
       <span class="pl-meta"><span class="substack-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>Substack</span></span>
     </li>
   </ul>
+  <a class="back-to-index" href="#writing-index">Back to index</a>
 </section>
 
 <div class="divider"><hr></div>
 
 <!-- PROJECT: SILICON VALLEY AI LEADERSHIP MAP -->
-<section class="section">
+<section class="section" id="leadership-map">
   <div class="section-label" data-section="featured">Project</div>
   <div class="powermap">
     <a href="https://map.behaviorgraph.com/" target="_blank"><img class="pm-img" src="https://map.behaviorgraph.com/og-card.png" alt="Silicon Valley AI Leadership Map — 473 people, 1,794 public ties, one map"></a>
@@ -182,12 +216,13 @@
       </p>
     </div>
   </div>
+  <a class="back-to-index" href="#writing-index">Back to index</a>
 </section>
 
 <div class="divider"><hr></div>
 
 <!-- FEATURED -->
-<section class="section">
+<section class="section" id="featured">
   <div class="section-label" data-section="featured">Featured</div>
 
   <div class="featured-post">
@@ -220,12 +255,13 @@
       <div class="fp-meta">Mar 2026 · 6 min read</div>
     </div>
   </div>
+  <a class="back-to-index" href="#writing-index">Back to index</a>
 </section>
 
 <div class="divider"><hr></div>
 
 <!-- AI & ORGANIZATIONS -->
-<section class="section">
+<section class="section" id="ai-organizations">
   <div class="section-label" data-section="ai">AI &amp; Organizations</div>
   <ul class="post-list">
     <li>
@@ -246,12 +282,13 @@
       <span class="pl-meta">Essay</span>
     </li>
   </ul>
+  <a class="back-to-index" href="#writing-index">Back to index</a>
 </section>
 
 <div class="divider"><hr></div>
 
 <!-- PRACTICE & LEADERSHIP -->
-<section class="section">
+<section class="section" id="practice-leadership">
   <div class="section-label" data-section="practice">Practice &amp; Leadership</div>
   <ul class="post-list">
     <!-- AT-RISK LINKS: live on the Wix blog (yumiwillems.com/post/...). Update when the blog moves. -->
@@ -264,12 +301,13 @@
       <span class="pl-meta">Founding story</span>
     </li>
   </ul>
+  <a class="back-to-index" href="#writing-index">Back to index</a>
 </section>
 
 <div class="divider"><hr></div>
 
 <!-- ESSAYS -->
-<section class="section">
+<section class="section" id="essays">
   <div class="section-label" data-section="essays">Essays</div>
   <p style="font-size:14px; color:var(--text-light); max-width:620px; margin:-8px 0 22px;">Less about work, more about how I think.</p>
   <ul class="post-list">
@@ -283,6 +321,7 @@
       <span class="pl-meta">Essay</span>
     </li>
   </ul>
+  <a class="back-to-index" href="#writing-index">Back to index</a>
 </section>
 
 <!-- FOOTER -->
