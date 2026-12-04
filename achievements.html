@@ -343,6 +343,45 @@
     .cs-btn { font: inherit; font-size: 13px; font-weight: 500; margin-top: 22px; padding: 9px 16px; border: 1px solid var(--text); border-radius: 999px; background: var(--text); color: #fff; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: opacity .2s; }
     .cs-btn:hover { opacity: .82; }
     .cs-ic { font-size: 15px; line-height: 1; color: #fff; }
+    /* ---- REDESIGN: hero, contents, story card ---- */
+    .pw-hero { max-width: 860px; margin: 0 auto; padding: 122px 24px 30px; display: grid; grid-template-columns: 1fr 270px; gap: 44px; align-items: start; }
+    .pw-kicker { font-size: 11px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: #0f766e; margin-bottom: 12px; }
+    .pw-hero h1 { font-family: 'EB Garamond', serif; font-size: 36px; font-weight: 500; line-height: 1.2; letter-spacing: -0.3px; margin-bottom: 16px; }
+    .pw-hero p { font-size: 15px; color: var(--text-light); line-height: 1.75; }
+    .toc { border: 1px solid var(--border); border-radius: 10px; background: #fff; padding: 14px 18px 10px; }
+    .toc-h { font-size: 10.5px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--text-faint); margin-bottom: 2px; }
+    .toc-g { font-size: 10.5px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--c); margin: 10px 0 2px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .toc a { display: flex; gap: 10px; align-items: center; padding: 6px 0; text-decoration: none; color: var(--text); }
+    .toc .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
+    .toc b { font-size: 13.5px; font-weight: 600; flex: 1; } .toc em { font-style: normal; font-size: 11.5px; color: var(--text-faint); }
+    .toc a:hover b { color: var(--c); }
+    .pw-band { max-width: 860px; margin: 0 auto; padding: 14px 24px 8px; display: flex; align-items: center; gap: 22px; }
+    .pw-band-l { font-size: 10.5px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--text-faint); white-space: nowrap; }
+    .pw-band .press-logos { gap: 16px; padding: 0; flex: 1; justify-content: space-between; flex-wrap: nowrap; }
+    .pw-band .press-logos img { height: 54px; border-radius: 6px; min-width: 0; }
+    .section { scroll-margin-top: 70px; }
+    .section-label { color: var(--c, var(--text-faint)); font-weight: 600; border-left: 3px solid var(--c, var(--border)); padding-left: 12px; margin-bottom: 22px; }
+    .story-card { background: #fff; border: 1px solid var(--border); border-top: 3px solid #334155; border-radius: 12px; padding: 30px 32px 30px; display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: start; }
+    .miles { list-style: none; position: sticky; top: 90px; }
+    .miles li { position: relative; padding: 0 0 22px 22px; border-left: 1px solid var(--border); }
+    .miles li:last-child { padding-bottom: 0; border-left-color: transparent; }
+    .miles li::before { content: ''; position: absolute; left: -5px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: #fff; border: 2px solid #334155; }
+    .miles li:last-child::before { background: #0f766e; border-color: #0f766e; }
+    .miles b { display: block; font-family: 'EB Garamond', serif; font-size: 21px; font-weight: 500; line-height: 1.15; color: var(--text); }
+    .miles span { display: block; font-size: 12.5px; line-height: 1.5; color: var(--text-light); margin-top: 3px; }
+    .career-story p { max-width: none; }
+    .mchip[data-f="talks"].on { background: #0f766e; border-color: #0f766e; }
+    .mchip[data-f="press"].on { background: #1d4ed8; border-color: #1d4ed8; }
+    .mchip[data-f="recognition"].on { background: #be185d; border-color: #be185d; }
+    .mchip[data-f="photos"].on { background: #b45309; border-color: #b45309; }
+    .mchip.on span { color: rgba(255,255,255,.75); }
+    .mfilter { position: sticky; top: 58px; z-index: 5; background: rgba(254,253,251,.94); backdrop-filter: blur(10px); padding: 10px 0; margin: 0 0 22px; }
+    @media (max-width: 760px) {
+      .pw-hero { grid-template-columns: 1fr; gap: 26px; padding-top: 104px; } .pw-hero h1 { font-size: 30px; } .pw-hero h1 br { display: none; }
+      .pw-band { flex-direction: column; align-items: flex-start; gap: 12px; } .pw-band .press-logos { flex-wrap: wrap; justify-content: flex-start; } .pw-band .press-logos img { height: 46px; }
+      .story-card { grid-template-columns: 1fr; gap: 24px; padding: 22px 20px; }
+      .miles { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; } .miles li { border-left: none; padding: 0 0 0 16px; } .miles li::before { left: 0; }
+    }
   </style>
 </head>
 <body>
@@ -360,19 +399,56 @@
 </nav>
 
 <!-- PAGE HEADER -->
-<section class="page-header">
-  <h1>Public Work</h1>
-  <p>Talks, press, and the path that got me here. I'm Yumi Alyssa Willems Kimura (yes, it's a long name). Depending on where you search, you'll find me as Yumi Alyssa Kimura in Japan and Yumi Willems or Yumi Kimura in the U.S., a result of my love for all my names and my trial-and-error approach to personal SEO.</p>
+<section class="pw-hero">
+  <div class="pw-hero-l">
+    <div class="pw-kicker">Public Work</div>
+    <h1><span style="color:#0f766e">On stage</span>, <span style="color:#1d4ed8">in the press</span>, <br>and the path that got me here.</h1>
+    <p>I'm Yumi Alyssa Willems Kimura (yes, it's a long name). Depending on where you search, you'll find me as Yumi Alyssa Kimura in Japan and Yumi Willems or Yumi Kimura in the U.S., a result of my love for all my names and my trial-and-error approach to personal SEO.</p>
+  </div>
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-h">On this page</div>
+    <div class="toc-g" style="--c:#334155">My story</div>
+    <a href="#story" style="--c:#334155"><span class="dot"></span><b>My Career Story</b></a>
+    <div class="toc-g" style="--c:#0f766e">Media highlights</div>
+    <a href="#media" data-f="talks" style="--c:#0f766e"><span class="dot"></span><b>Talks &amp; Teaching</b><em>9</em></a>
+    <a href="#media" data-f="press" style="--c:#1d4ed8"><span class="dot"></span><b>Press &amp; TV</b><em>6</em></a>
+    <a href="#media" data-f="recognition" style="--c:#be185d"><span class="dot"></span><b>Recognition</b><em>1</em></a>
+    <a href="#media" data-f="photos" style="--c:#b45309"><span class="dot"></span><b>Photo Gallery</b><em>17</em></a>
+  </aside>
 </section>
 
-<div class="divider"><hr></div>
+<!-- FEATURED BY -->
+<section class="pw-band">
+  <div class="pw-band-l">Featured by</div>
+  <div class="press-logos">
+    <img src="https://static.wixstatic.com/media/2af2f1_ba75290dc8c1498794bf7f4865149872~mv2.png/v1/crop/x_97,y_88,w_713,h_714/fill/w_80,h_80,al_c,q_85,enc_avif,quality_auto/techcrunch.png" alt="TechCrunch">
+    <img src="https://static.wixstatic.com/media/2af2f1_9dc2756c51e64680af1aa40c1400f30f~mv2.png/v1/fill/w_80,h_80,al_c,q_85,enc_avif,quality_auto/bridge.png" alt="BRIDGE">
+    <img src="https://static.wixstatic.com/media/2af2f1_8eaed65f31fd4346833eed71e341ec4e~mv2.png/v1/crop/x_12,y_0,w_756,h_756/fill/w_80,h_80,al_c,q_85,enc_avif,quality_auto/nhk.png" alt="NHK">
+    <img src="https://static.wixstatic.com/media/2af2f1_3321b60804e7497a9e15421908373f8b~mv2.png/v1/crop/x_4,y_0,w_204,h_204/fill/w_80,h_80,al_c,q_85,enc_avif,quality_auto/nippontv.png" alt="Nippon TV">
+    <img src="https://static.wixstatic.com/media/2af2f1_5bcd255d9ab744f0816423fe97586879~mv2.png/v1/crop/x_7,y_0,w_273,h_273/fill/w_80,h_80,al_c,q_85,enc_avif,quality_auto/nikkei.png" alt="Nikkei">
+    <img src="https://static.wixstatic.com/media/2af2f1_971968ea2f824693ad195415de75c728~mv2.png/v1/crop/x_6,y_0,w_680,h_680/fill/w_80,h_80,al_c,q_85,enc_avif,quality_auto/insightssuccess.png" alt="Insights Success">
+    <img src="https://static.wixstatic.com/media/2af2f1_9265475620ef4060a87bd21df602500a~mv2.png/v1/fill/w_80,h_80,al_c,q_85,enc_avif,quality_auto/thriveglobal.png" alt="Thrive Global">
+    <img src="https://static.wixstatic.com/media/2af2f1_b799423f71844255bd3c8deb119bb242~mv2.png/v1/fill/w_80,h_80,al_c,q_85,enc_avif,quality_auto/japantimes.png" alt="Japan Times">
+  </div>
+</section>
 
 <!-- MY CAREER STORY -->
-<section class="section">
-  <div class="section-label">My Career Story</div>
+<section class="section" id="story">
+  <div class="section-label" style="--c:#334155">My Career Story</div>
+  <div class="story-card">
+  <ol class="miles">
+    <li><b>At 18</b><span>Co-founded my first business in Shanghai</span></li>
+    <li><b>2016</b><span>Founding country manager, Meitu Japan</span></li>
+    <li><b>2019</b><span>Building LEAD in the U.S.; Alchemist Accelerator</span></li>
+    <li><b>2020</b><span>LEAD.bot launched</span></li>
+    <li><b>2026</b><span>BehaviorGraph; Organizational World Model</span></li>
+  </ol>
   <div class="career-story">
     <p>
-      At 18, I was on my own in Shanghai, unable to even understand the local dialect, going to school while building a business. There, I co-founded a translation, tour guiding, and real estate business with my schoolmates. During college, I interned at a Japanese law firm, where I saw firsthand the limited career growth opportunities for women in law. After earning my degree from Kwansei Gakuin University in Japan, I transitioned into HR consulting at Hays and later became a partner at Sprinterser Partners, assisting U.S. companies with venture capital fundraising and M&A.
+      My entrepreneurial journey began one summer at the age of 18, when I went to Shanghai on my own, barely understanding the local dialect. While still in school, I began doing business across Japan and China, co-founding a business with my schoolmates that provided translation, tour guiding, and real estate services.
+    </p>
+    <p>
+      While studying at Kwansei Gakuin University in Japan, I interned at a Japanese law firm, where I saw firsthand the limited career advancement opportunities for women in law. During my junior and senior years, I moved into HR consulting and later advised U.S. companies on venture capital fundraising and M&amp;A.
     </p>
     <p>
       Seeking further growth, I moved to the U.S. and became the <strong>founding country manager for Meitu (美图) Japan</strong>, around the time of Meitu's <strong>$4.5 billion IPO in 2016</strong>. I helped build the Japan operation: incorporation, hiring, and operations, along with adding a B2B line to the B2C product, shipping new features, product algorithm work, and building the local brand.
@@ -388,41 +464,25 @@
       I've been invited to guest lecture at <strong>Washington University's Olin Business School</strong>, where I led a session on Human Resource Management in Startups, and to speak on enterprise AI design, adoption, and digital transformation at <strong>Wharton</strong>, other universities, and industry conferences. Along the way, I've also received invitations to serve on public company boards and contribute as a business commentator for Japanese TV formats.
     </p>
     <p>
-      At LEAD, I work as a <strong>founder and applied AI builder</strong>, leading product development and research alongside business strategy. Our products include <a href="https://www.lead.app"><strong>LEAD.bot</strong></a>, launched in 2020, and <a href="https://www.behaviorgraph.com"><strong>BehaviorGraph</strong></a>. My work connects organizational research with software development and evaluation.
+      At LEAD, I work as a <strong>founder and applied AI builder</strong>, leading product development, research, and business strategy. Since launching <a href="https://www.lead.app"><strong>LEAD.bot</strong></a> in 2020, our organizational intelligence products have been adopted by more than 2,000 organizations.
     </p>
     <p>
-      BehaviorGraph is an <strong>Organizational Behavioral Context Layer</strong> for enterprise search and AI agents. It uses workplace metadata to map working relationships and knowledge use, without reading message bodies or document text. The practical questions are straightforward: who do colleagues turn to for help, and which knowledge sources do they actually use? That context can help teams plan handovers and give AI systems more useful information when finding people or knowledge.
+      Building on years of experience studying workplace behavior at LEAD, I lead the development of the <strong>Organizational World Foundation Model (OWFM)</strong>, a research prototype for modeling how organizations work and evolve. For research purposes, we construct simulated organizations informed by real-world behavioral patterns, allowing us to study organizational relationships, knowledge flows, behavioral prediction, and counterfactual scenarios under controlled experimental conditions.
     </p>
     <p>
-      Alongside this product work, I lead development of the <strong>Organizational World Foundation Model (OWFM)</strong>, a research prototype for modeling how organizations work and change. We study what structured work records can tell us about working relationships and subsequent activity. In controlled synthetic organizations, we also test how requests may shift when a key person is absent. Our <a href="https://doi.org/10.2139/ssrn.7590758">Organizational World Models preprint</a> reports the studies and their limits. The longer-term research goal is to develop reusable representations that can support multiple organizational questions.
+      Our <a href="https://doi.org/10.2139/ssrn.7590758">Organizational World Models preprint</a> presents our findings and the broader research direction toward reusable organizational intelligence for enterprise AI.
     </p>
     </div>
     <button class="cs-btn" id="cs-btn" aria-expanded="false" aria-controls="cs-more"><span class="cs-txt">Expand to read the rest of the story</span><span class="cs-ic">+</span></button>
   </div>
-</section>
-
-<div class="divider"><hr></div>
-
-<!-- FEATURED BY -->
-<section class="section">
-  <div class="section-label">Featured By</div>
-  <div class="press-logos">
-    <img src="https://static.wixstatic.com/media/2af2f1_ba75290dc8c1498794bf7f4865149872~mv2.png/v1/crop/x_97,y_88,w_713,h_714/fill/w_80,h_80,al_c,q_85,enc_avif,quality_auto/techcrunch.png" alt="TechCrunch">
-    <img src="https://static.wixstatic.com/media/2af2f1_9dc2756c51e64680af1aa40c1400f30f~mv2.png/v1/fill/w_80,h_80,al_c,q_85,enc_avif,quality_auto/bridge.png" alt="BRIDGE">
-    <img src="https://static.wixstatic.com/media/2af2f1_8eaed65f31fd4346833eed71e341ec4e~mv2.png/v1/crop/x_12,y_0,w_756,h_756/fill/w_80,h_80,al_c,q_85,enc_avif,quality_auto/nhk.png" alt="NHK">
-    <img src="https://static.wixstatic.com/media/2af2f1_3321b60804e7497a9e15421908373f8b~mv2.png/v1/crop/x_4,y_0,w_204,h_204/fill/w_80,h_80,al_c,q_85,enc_avif,quality_auto/nippontv.png" alt="Nippon TV">
-    <img src="https://static.wixstatic.com/media/2af2f1_5bcd255d9ab744f0816423fe97586879~mv2.png/v1/crop/x_7,y_0,w_273,h_273/fill/w_80,h_80,al_c,q_85,enc_avif,quality_auto/nikkei.png" alt="Nikkei">
-    <img src="https://static.wixstatic.com/media/2af2f1_971968ea2f824693ad195415de75c728~mv2.png/v1/crop/x_6,y_0,w_680,h_680/fill/w_80,h_80,al_c,q_85,enc_avif,quality_auto/insightssuccess.png" alt="Insights Success">
-    <img src="https://static.wixstatic.com/media/2af2f1_9265475620ef4060a87bd21df602500a~mv2.png/v1/fill/w_80,h_80,al_c,q_85,enc_avif,quality_auto/thriveglobal.png" alt="Thrive Global">
-    <img src="https://static.wixstatic.com/media/2af2f1_b799423f71844255bd3c8deb119bb242~mv2.png/v1/fill/w_80,h_80,al_c,q_85,enc_avif,quality_auto/japantimes.png" alt="Japan Times">
   </div>
 </section>
 
 <div class="divider"><hr></div>
 
 <!-- MEDIA HIGHLIGHTS -->
-<section class="section">
-  <div class="section-label">Media Highlights</div>
+<section class="section" id="media">
+  <div class="section-label" style="--c:#0f766e">Media Highlights</div>
   <p class="note" style="margin-bottom: 32px;">As many of you know me as Yumi Willems in my current professional endeavors, you might come across some of my earlier work or media mentions under my former name, Yumi Alyssa Kimura. Both names represent important stages in my career journey.</p>
 
   <div class="mfilter">
@@ -749,6 +809,9 @@ gal.classList.toggle('hide',!(f==='all'||f==='photos'));gal.classList.toggle('so
 (function(){var b=document.getElementById('cs-btn'),m=document.getElementById('cs-more');
 b.addEventListener('click',function(){var o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',o);
 b.querySelector('.cs-txt').textContent=o?'Show less':'Expand to read the rest of the story';b.querySelector('.cs-ic').textContent=o?'\u2212':'+';});})();
+</script>
+<script>
+(function(){document.querySelectorAll('.toc a[data-f]').forEach(function(a){a.addEventListener('click',function(){var c=document.querySelector('.mchip[data-f="'+a.dataset.f+'"]');if(c)c.click();});});})();
 </script>
 </body>
 </html>
